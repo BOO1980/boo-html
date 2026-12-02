@@ -1,25 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-   <meta charset="UTF-8" />
-   <title>Script element</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Script element</title>
+    <link rel="stylesheet" href="../assets/style.css" />
 </head>
-<body>
-   <h1>Script Element</h1>
-   <ul>
-      <li>The script element is used to include JavaScript code in an HTML document.</li>
-      <li>It can be placed in the head or body section of the document.</li>
-      <li>JavaScript can be included directly within the script tags or linked to an external file using the src attribute.</li>
-      <li>Example of inline JavaScript:</li>
-      <li>Most developers use the script element to To execute javascript code which allows interactivity on web pages</li>
-      <pre><code>&lt;script&gt;
+
+<body data-page="script-element">
+    <header class="topic-bar">
+        <div class="topic-bar__title">
+            <h1>Script Element</h1>
+        </div>
+    </header>
+    <div id="sidebar-mount"></div>
+
+    <main class="content">
+        <section id="overview">
+            <h2>Overview</h2>
+            <ul>
+               <li>The script element is used to include JavaScript code in an HTML document.</li>
+               <li>It can be placed in the head or body section of the document.</li>
+               <li>JavaScript can be included directly within the script tags or linked to an external file using the src attribute.</li>
+               <li>Most developers use the script element to To execute javascript code which allows interactivity on web pages</li>
+               <li>Example of inline JavaScript:
+                   <pre><code>&lt;script&gt;
   console.log('Hello, World!');
-  </code></pre>
-      <li>Example of external JavaScript:</li>
-      <pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
-      <li>The script element can also have attributes like async and defer to control the loading and execution of scripts.</li>
-      <li>Using async allows the script to load asynchronously, while defer ensures the script executes after the document has been parsed.</li>
-   </ul>
-  <script src="../assets/search.js" defer></script>
+&lt;/script&gt;</code></pre>
+               </li>
+               <li>Example of external JavaScript:
+                   <pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+               </li>
+               <li>The script element can also have attributes like async and defer to control the loading and execution of scripts.</li>
+               <li>Using async allows the script to load asynchronously, while defer ensures the script executes after the document has been parsed.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="../assets/layout.js"></script>
+    <script src="../assets/script.js"></script>
+    <script src="../assets/sidebar.js"></script>
+    <script src="../assets/search.js" defer></script>
 </body>
+
 </html>

@@ -1,49 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8" />
-    <title>How Do You Represent Computer Code in HTML?
-</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Do You Represent Computer Code in HTML?</title>
+    <link rel="stylesheet" href="../assets/style.css" />
 </head>
-<body>
-    <h1>How Do You Represent Computer Code in HTML?</h1>
-    <ul>
-        <li>HTML provides the `<code>` element to represent computer code.</li>
-        <li>The `<code>` element is used to display a fragment of computer code in a web page.</li>
-        <li>Code snippets can be included within the `<code>` element for better readability.</li>
-        <li>Using the `<pre>` element can preserve whitespace and formatting for code blocks.</li>
-        <li>Syntax highlighting can be applied to code snippets using CSS or JavaScript libraries.</li>
-        <li>Code comments can be added using the `<!-- comment -->` syntax in HTML.</li></ul>
-    <h2>Keywords</h2>
-    <ul>
-        <li>HTML</li>
-        <li>Code representation</li>
-        <li>Code snippets</li>
-        <li>Syntax highlighting</li>
-        <li>Preformatted text</li></ul>
-    <h2>Code Keywords</h2>
-    <ul>
-        <li>&lt;code&gt;</li>
-        <li>&lt;pre&gt;</li>
-        <li>&lt;span&gt;</li>
-        <li>&lt;strong&gt;</li>
-        <li>&lt;em&gt;</li></ul>
-    <h2>Code Example</h2>
-    <p>Here is an example of using the `<code>` element to represent a simple CSS snippet:</p>
-    <code>
-    <p>
+
+<body data-page="code-tag">
+    <header class="topic-bar">
+        <div class="topic-bar__title">
+            <h1>How Do You Represent Computer Code in HTML?</h1>
+        </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+        </nav>
+    </header>
+    <div id="sidebar-mount"></div>
+
+    <main class="content">
+        <section id="overview">
+            <h2>Overview</h2>
+            <ul>
+                <li>HTML provides the <code>&lt;code&gt;</code> element to represent computer code.</li>
+                <li>The <code>&lt;code&gt;</code> element is used to display a fragment of computer code in a web page.</li>
+                <li>Code snippets can be included within the <code>&lt;code&gt;</code> element for better readability.</li>
+                <li>Using the <code>&lt;pre&gt;</code> element can preserve whitespace and formatting for code blocks.</li>
+                <li>Syntax highlighting can be applied to code snippets using CSS or JavaScript libraries.</li>
+                <li>Code comments can be added using the <code>&lt;!-- comment --&gt;</code> syntax in HTML.</li>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>HTML</li>
+                <li>Code representation</li>
+                <li>Code snippets</li>
+                <li>Syntax highlighting</li>
+                <li>Preformatted text</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li>&lt;code&gt;</li>
+                <li>&lt;pre&gt;</li>
+                <li>&lt;span&gt;</li>
+                <li>&lt;strong&gt;</li>
+                <li>&lt;em&gt;</li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <p>Here is an example of using the <code>&lt;code&gt;</code> element to represent a simple CSS snippet:</p>
+            <pre><code>&lt;p&gt;
   To set the text color to blue in CSS, use the following code:
   &lt;code&gt;color: blue;&lt;/code&gt;
-&lt;/p&gt;
-    </code>
-    <p>The preformatted text element is used to represent preformatted text</p>
-    <code>&lt;pre&gt;
+&lt;/p&gt;</code></pre>
+            <p>The preformatted text element is used to represent preformatted text</p>
+            <pre><code>&lt;pre&gt;
   &lt;code&gt;
     body {
       color: red;
     }
   &lt;/code&gt;
-&lt;/pre&gt;</code>
-  <script src="../assets/search.js" defer></script>
+&lt;/pre&gt;</code></pre>
+        </section>
+    </main>
+
+    <script src="../assets/layout.js"></script>
+    <script src="../assets/script.js"></script>
+    <script src="../assets/sidebar.js"></script>
+    <script src="../assets/search.js" defer></script>
 </body>
+
 </html>

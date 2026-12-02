@@ -6,12 +6,28 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTML Commenting</title>
+    <link rel="stylesheet" href="../assets/style.css" />
 </head>
 
-<body>
-    <main>
-        <h1>HTML Commenting</h1>
-        <section>
+<body data-page="commenting">
+    <header class="topic-bar">
+        <div class="topic-bar__title">
+            <h1>HTML Commenting</h1>
+        </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+        </nav>
+    </header>
+    <div id="sidebar-mount"></div>
+
+    <main class="content">
+        <section id="overview">
             <h2>Overview</h2>
             <ul>
                 <li>Commenting allows you to leave messages without affecting the browser display</li>
@@ -20,7 +36,8 @@
                 </li>
             </ul>
         </section>
-        <section>
+
+        <section id="keywords">
             <h2>Keywords</h2>
             <ul>
                 <li>Comment</li>
@@ -28,23 +45,27 @@
                 <li>Code</li>
                 <li>Display</li>
             </ul>
-
         </section>
-        <section>
+
+        <section id="codekeywords">
             <h2>Code Keywords</h2>
             <ul>
                 <li>&lt;!-- --&gt;</li>
             </ul>
         </section>
-        <h2>Code examples</h2>
-        <ul>
-            <li>Commenting:
-                <ul>
-                    <li>&lt;!-- TODO: Remove h1 --&gt;</li>
-                </ul>
-            </li>
-        </ul>
-        <section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <ul>
+                <li>Commenting:
+                    <ul>
+                        <li>&lt;!-- TODO: Remove h1 --&gt;</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section id="questions">
             <h2>Questions</h2>
             <ul>
                 <li>What is the purpose of commenting in HTML?</li>
@@ -52,7 +73,8 @@
                 <li>Can comments be used to hide code?</li>
             </ul>
         </section>
-        <section>
+
+        <section id="resources">
             <h2>Resources</h2>
             <ul>
                 <li><a target="_blank"
@@ -64,7 +86,11 @@
             </ul>
         </section>
     </main>
-  <script src="../assets/search.js" defer></script>
+
+    <script src="../assets/layout.js"></script>
+    <script src="../assets/script.js"></script>
+    <script src="../assets/sidebar.js"></script>
+    <script src="../assets/search.js" defer></script>
 </body>
 
 </html>

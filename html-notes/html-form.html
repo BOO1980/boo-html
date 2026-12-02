@@ -6,12 +6,28 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form</title>
+    <link rel="stylesheet" href="../assets/style.css" />
 </head>
 
-<body>
-    <main>
-        <h1>Form</h1>
-        <section>
+<body data-page="form">
+    <header class="topic-bar">
+        <div class="topic-bar__title">
+            <h1>Form</h1>
+        </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+        </nav>
+    </header>
+    <div id="sidebar-mount"></div>
+
+    <main class="content">
+        <section id="overview">
             <h2>Overview</h2>
             <ul>
                 <li>A web form collects information from users</li>
@@ -140,7 +156,8 @@
                     input element, making sure there is space between it and other attributes.</li>
             </ul>
         </section>
-        <section>
+
+        <section id="keywords">
             <h2>Keywords</h2>
             <ul>
                 <li>form</li>
@@ -166,7 +183,8 @@
 
             </ul>
         </section>
-        <section>
+
+        <section id="codekeywords">
             <h2>Code Keywords</h2>
             <ul>
                 <li>&lt;form&gt;</li>
@@ -193,49 +211,48 @@
 
             </ul>
         </section>
-        <section>
+
+        <section id="codeexamples">
             <h2>Code Examples</h2>
             <p>The form element is used to create a web form to collect user information</p>
-            <code>&lt;form action="submit.php"&gt;<br>
-                &nbsp;&nbsp;&lt;label for="name"&gt;Name:&lt;/label&gt;<br>
-                &nbsp;&nbsp;&lt;input type="text" id="name" name="username" placeholder="Enter your name" required&gt;<br>
-                &nbsp;&nbsp;&lt;button type="submit"&gt;Submit&lt;/button&gt;<br>
-                &lt;/form&gt;
-            </code>
+            <pre><code>&lt;form action="submit.php"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="username" placeholder="Enter your name" required&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
             <p>The input element is used to create various types of input fields in a web form</p>
-            <code>&lt;input type="text" name="username" placeholder="Enter your username" required&gt;</code>
+            <pre><code>&lt;input type="text" name="username" placeholder="Enter your username" required&gt;</code></pre>
             <p>There are many kinds of inputs you can create using the type attribute. You can easily create a password
                 field, reset button, or a control to let users select a file from their computer. </p>
             <p>The label element is used to provide descriptive text for input elements in a web form</p>
-            <code>&lt;label for="name"&gt;Name:&lt;/label&gt;</code>
+            <pre><code>&lt;label for="name"&gt;Name:&lt;/label&gt;</code></pre>
             <p>The required attribute specifies that an input field must be filled out before submitting the form.</p>
-            <code>&lt;input type="text" name="username" required&gt;</code>
+            <pre><code>&lt;input type="text" name="username" required&gt;</code></pre>
             <p>The button element is used to create clickable buttons in a web form</p>
-            <code>&lt;button type="submit"&gt;Submit&lt;/button&gt;</code>
+            <pre><code>&lt;button type="submit"&gt;Submit&lt;/button&gt;</code></pre>
 
             <p>The fieldset element is used to group related input elements in a web form</p>
-            <code>&lt;fieldset&gt;<br>
-                &nbsp;&nbsp;&lt;legend&gt;Personal Information&lt;/legend&gt;<br>
-                &nbsp;&nbsp;&lt;label for="name"&gt;Name:&lt;/label&gt;<br>
-                &nbsp;&nbsp;&lt;input type="text" id="name" name="username"&gt;<br>
-                &lt;/fieldset&gt;
-            </code>
+            <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Personal Information&lt;/legend&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="username"&gt;
+&lt;/fieldset&gt;</code></pre>
             <p>The legend element is used to provide a caption for a fieldset in a web form</p>
-            <code>&lt;legend&gt;Personal Information&lt;/legend&gt;</code>
+            <pre><code>&lt;legend&gt;Personal Information&lt;/legend&gt;</code></pre>
             <p>The action attribute specifies where the form data will be sent upon submission.</p>
-            <code>&lt;form action="submit.php"&gt;</code>
+            <pre><code>&lt;form action="submit.php"&gt;</code></pre>
             <p>The method attribute specifies how the form data will be sent.</p>
-            <code>&lt;form method="post"&gt;</code>
+            <pre><code>&lt;form method="post"&gt;</code></pre>
             <p>The enctype attribute specifies how the form data should be encoded when submitted to the server.</p>
-            <code>&lt;form enctype="multipart/form-data"&gt;</code>
+            <pre><code>&lt;form enctype="multipart/form-data"&gt;</code></pre>
             <p>The value attribute specifies the value associated with an input element.</p>
-            <code>&lt;input type="checkbox" name="subscribe" value="yes"&gt;</code>
+            <pre><code>&lt;input type="checkbox" name="subscribe" value="yes"&gt;</code></pre>
             <p>The checked attribute is used to specify that an input element should be pre-selected when the page
                 loads.</p>
-            <code>&lt;input type="checkbox" name="subscribe" value="yes" checked&gt;</code>
-
+            <pre><code>&lt;input type="checkbox" name="subscribe" value="yes" checked&gt;</code></pre>
         </section>
-        <section>
+
+        <section id="questions">
             <h2>Questions</h2>
             <ul>
                 <li>What is the purpose of the form element in HTML?</li>
@@ -265,7 +282,8 @@
 
             </ul>
         </section>
-        <section>
+
+        <section id="resources">
             <h2>Resources</h2>
             <ul>
                 <li>
@@ -353,7 +371,11 @@
             </ul>
         </section>
     </main>
-  <script src="../assets/search.js" defer></script>
+
+    <script src="../assets/layout.js"></script>
+    <script src="../assets/script.js"></script>
+    <script src="../assets/sidebar.js"></script>
+    <script src="../assets/search.js" defer></script>
 </body>
 
 </html>

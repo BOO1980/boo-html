@@ -1,47 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>How do you display times and dates in HTML</title>
+    <link rel="stylesheet" href="../assets/style.css" />
 </head>
-<body>
-    <h1>How do you display times and dates in HTML</h1>
-    <ul>
-        <li>HTML provides the `<time>` element to represent dates and times.</li>
-        <li>The time element is used to represent a specific moment in time</li>
-        <li>The `<time>` element can include a `datetime` attribute to specify the date and time in a machine-readable format.</li>
-        <li>to have it converted into a machine-readable format is important because it helps with search engine results and helps the browser process date and time effectively</li>
-        <li>Using the `<time>` element helps search engines and assistive technologies understand the context of the date or time.</li>
-        <li>The `datetime` attribute should be in the format of YYYY-MM-DD for dates and YYYY-MM-DDTHH:MM:SS for dates with times.</li>
-        <li>The value or the datetime attribute is in the ISO8601 which is an internation standard to represent dates and times</li>
-        <li>Example: `<time datetime="2023-10-01T12:00:00">October 1, 2023, 12:00 PM</time>`.</li>
-        <li>It is important to use the correct format to ensure proper interpretation by browsers and applications.</li></ul>
-    <h2>Keywords</h2>
-    <ul>
-        <li>Date and Time</li>
-        <li>HTML Elements</li>
-        <li>Accessibility</li>
-        <li>Semantic HTML</li>
-        <li>Machine-readable Format</li></ul>
-    <h2>Code Keywords</h2>
-    <ul>
-        <li>&lt;time&gt;</li>
-        <li>datetime</li></ul>  
-    <h2>Code Example</h2>
-    <p>This is an example of how to use the `<time>` element:</p>
-    <code>
-        &lt;time datetime="2023-10-01T12:00:00"&gt;October 1, 2023, 12:00 PM&lt;/time&gt;
-    </code>
-    <h2>Questions</h2>
-    <ul>
-        <li>What is the purpose of the `<time>` element in HTML?</li>
-        <li>What is the correct format for the datetime attribute value according to ISO 8601</li>
-        <li>What does the capital T in the ISO 8601 datetime value represent</li>
-        <li>How does the `<time>` element enhance the representation of dates and times?</li>
-        <li>Can you provide an example of how to use the `<time>` element to display a specific date and time?</li>
-        <li>What is the significance of the `datetime` attribute in the `<time>` element?</li>
-        <li>Why is it important to use machine-readable formats for dates and times in HTML?</li>
-        <li>What is the ISO8601 format, and why is it used for representing dates and times?</li>
-  <script src="../assets/search.js" defer></script>
+
+<body data-page="dates-and-times">
+    <header class="topic-bar">
+        <div class="topic-bar__title">
+            <h1>How do you display times and dates in HTML</h1>
+        </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+        </nav>
+    </header>
+    <div id="sidebar-mount"></div>
+
+    <main class="content">
+        <section id="overview">
+            <h2>Overview</h2>
+            <ul>
+                <li>HTML provides the <code>&lt;time&gt;</code> element to represent dates and times.</li>
+                <li>The time element is used to represent a specific moment in time</li>
+                <li>The <code>&lt;time&gt;</code> element can include a <code>datetime</code> attribute to specify the date and time in a machine-readable format.</li>
+                <li>to have it converted into a machine-readable format is important because it helps with search engine results and helps the browser process date and time effectively</li>
+                <li>Using the <code>&lt;time&gt;</code> element helps search engines and assistive technologies understand the context of the date or time.</li>
+                <li>The <code>datetime</code> attribute should be in the format of YYYY-MM-DD for dates and YYYY-MM-DDTHH:MM:SS for dates with times.</li>
+                <li>The value or the datetime attribute is in the ISO8601 which is an internation standard to represent dates and times</li>
+                <li>Example: <code>&lt;time datetime="2023-10-01T12:00:00"&gt;October 1, 2023, 12:00 PM&lt;/time&gt;</code>.</li>
+                <li>It is important to use the correct format to ensure proper interpretation by browsers and applications.</li>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Date and Time</li>
+                <li>HTML Elements</li>
+                <li>Accessibility</li>
+                <li>Semantic HTML</li>
+                <li>Machine-readable Format</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li>&lt;time&gt;</li>
+                <li>datetime</li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <p>This is an example of how to use the <code>&lt;time&gt;</code> element:</p>
+            <pre><code>&lt;time datetime="2023-10-01T12:00:00"&gt;October 1, 2023, 12:00 PM&lt;/time&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>What is the purpose of the <code>&lt;time&gt;</code> element in HTML?</li>
+                <li>What is the correct format for the datetime attribute value according to ISO 8601</li>
+                <li>What does the capital T in the ISO 8601 datetime value represent</li>
+                <li>How does the <code>&lt;time&gt;</code> element enhance the representation of dates and times?</li>
+                <li>Can you provide an example of how to use the <code>&lt;time&gt;</code> element to display a specific date and time?</li>
+                <li>What is the significance of the <code>datetime</code> attribute in the <code>&lt;time&gt;</code> element?</li>
+                <li>Why is it important to use machine-readable formats for dates and times in HTML?</li>
+                <li>What is the ISO8601 format, and why is it used for representing dates and times?</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="../assets/layout.js"></script>
+    <script src="../assets/script.js"></script>
+    <script src="../assets/sidebar.js"></script>
+    <script src="../assets/search.js" defer></script>
 </body>
+
 </html>
