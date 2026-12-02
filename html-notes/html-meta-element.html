@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="../assets/style.css" />
   <title>Meta Element</title>
@@ -18,6 +19,7 @@
       <a href="#keywords">Keywords</a>
       <a href="#codekeywords">Code Keywords</a>
       <a href="#codeexamples">Code Examples</a>
+      <a href="#open-graph">Open Graph Tag</a>
       <a href="#questions">Questions</a>
       <a href="#resources">Resources</a>
       <a href="#todo">TODO</a>
@@ -32,11 +34,7 @@
         <li>The meta element provides metadata about the HTML document.</li>
         <li>It is placed within the head section of the document.</li>
         <li>Common uses include specifying character set, author, description, and viewport settings.</li>
-        <li>Example of setting the character set:</li>
-        <pre><code>&lt;meta charset="UTF-8"&gt;</code></pre>
-        <li>Example of setting the viewport for responsive design:</li>
-        <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
-        <li>Meta tags can also be used for SEO purposes, such as providing a description or keywords.</li>
+        <li>Remember that meta elements are void elements that require no ending tag.</li>
         <li>SEO Stands for search enginge Optimization</li>
         <li>You can set browser behavior by adding meta elements in the head</li>
         <li>Inside the head element, nest a meta element with a charset attribute set to the value of utf-8. This tells
@@ -44,28 +42,15 @@
         <li>
           One way to improve your site's SEO is to provide a short description for the web page using the meta element
         </li>
-        >
-        <li>Example of a meta tag for keywords:</li>
-        <pre><code>&lt;meta name="keywords" content="HTML, CSS, JavaScript"&gt;</code></pre>
-        <li>Example of a meta tag for description:</li>
-        <pre><code>&lt;meta name="description" content="This is a sample HTML document."&gt;</code></pre>
         <li>Content attributes where you will place your description.</li>
-        <li>Like other meta elements, the meta-description will not be visible on the web page.</li>
-        <li>
-          Meta tags do not affect the content displayed on the page but provide information to browsers and search
-          engines.
-        </li>
         <li>They are essential for improving the accessibility and searchability of web pages.</li>
         <li>Meta tags can also be used to control caching and refresh behavior.</li>
-        <li>Example of a meta tag for refresh:</li>
-        <pre><code>&lt;meta http-equiv="refresh" content="30"&gt;</code></pre>
         <li>The title element determines what browsers show in the title bar or tab for the page</li>
         <li>
           The head element is used to contain metadata about the document, such as its title, links to stylesheets,
           and scripts.
         </li>
         <li>Metadata is information about the page that isn't displayed directly on the page.</li>
-        <li>You can also specify the language of your page by adding the lang attribute to the html element.</li>
         <li>
           Add the lang attribute with the value en to the opening html tag to specify that the language of the page is
           English.
@@ -73,10 +58,6 @@
         <li>
           The title is one of several elements that provide extra information not visible on the web page, but it is
           useful for search engines or how the page gets displayed.
-        </li>
-        <li>
-          The charset attribute specifies the character encoding used by the document. utf-8 (Unicode Transformation
-          Format – 8-bit) is a character encoding standard used for electronic communication
         </li>
         <li>UTF-8, or UCS Transformation Format 8, is a standardized character encoding widely used on the web</li>
         <li>Character encoding is the method computers use to store characters as data.</li>
@@ -120,6 +101,28 @@
         <li>lang</li>
       </ul>
     </section>
+    <section id="codeexamples">
+      <h2>Code Examples</h2>
+      <p>Example of setting the character set:</p>
+      <pre><code>&lt;meta charset="UTF-8"&gt;</code></pre>
+      <p>Example of setting the viewport for responsive design:</p>
+      <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+      <p>Example of a meta tag for keywords:</p>
+      <pre><code>&lt;meta name="keywords" content="HTML, CSS, JavaScript"&gt;</code></pre>
+      <p>Example of a meta tag for description:</p>
+      <pre><code>&lt;meta name="description" content="This is a sample HTML document."&gt;</code></pre>
+      <p>Example of a meta tag for refresh:</p>
+      <pre><code>&lt;meta http-equiv="refresh" content="30"&gt;</code></pre>
+    </section>
+    <section id="open-graph">
+      <h2>Open Graph Tag</h2>
+      <p>Open Graph tags are used to control how web pages are displayed when shared on social media platforms.</p>
+      <p>They help define the title, description, and image that appear in the shared link preview.</p>
+      <p>Example of Open Graph tags:</p>
+      <pre><code>&lt;meta property="og:title" content="Your Page Title"&gt;
+&lt;meta property="og:description" content="A brief description of your page."&gt;
+&lt;meta property="og:image" content="https://example.com/image.jpg"&gt;</code></pre>
+    </section>
     <section id="questions">
       <h2>Questions</h2>
       <ul>
@@ -130,17 +133,7 @@
         <li>How can meta tags improve SEO for a web page?</li>
         <li>What is the difference between the keywords and description meta tags?</li>
         <li>Can meta tags affect the content displayed on a web page?</li>
-        <li>Where would you set the character encoding for your page?</li>
-        <li>Where would you set the language for your page?</li>
-        <li>What meta tag would you use to make your webpage mobile-friendly?</li>
         <li>What is the purpose of the lang attribute in the html element?</li>
-        <li>How do you specify the language of your page using the lang attribute?</li>
-        <li>
-          Add the lang attribute with the value en to the opening html tag to specify that the language of the page is
-          English.
-        </li>
-        <li>Remember that meta elements are void elements that require no ending tag.</li>
-        <li>Which attribute is used to set the UTF-8 character encoding for HTML documents?</li>
         <li>What is character encoding?</li>
         <li>How many bits are inside of a byte?</li>
       </ul>
@@ -183,6 +176,8 @@
         <li>Clean up the code using ChatGPT suggestions</li>
         <li>Review freeCodeCamp exercises related to the meta element</li>
         <li>Practice writing HTML code using the meta element and its attributes</li>
+      </ul>
+    </section>
   </main>
   <!-- Sidebar JS -->
   <script src="../assets/layout.js"></script>
