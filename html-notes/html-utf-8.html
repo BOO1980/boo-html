@@ -13,6 +13,16 @@
         <div class="topic-bar__title">
             <h1>UTF-8</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -22,6 +32,56 @@
             <ul>
                <li>UTF-8 Stands for UCS Transformation Format 8</li>
                <li>UTF-8 is a standardized character encoding widely used on the web</li>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Character encoding</li>
+                <li>Unicode</li>
+                <li>Character set</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;meta&gt;</code></li>
+                <li><code>charset</code></li>
+                <li><code>UTF-8</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>What does UTF-8 tell the browser about a document?</li>
+                <li>Where does the charset declaration belong?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-boilerplate.html">Boilerplate</a></li>
+                <li><a href="html-meta-element.html">Meta Element</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Save a UTF-8 HTML file containing an accented word and an emoji. Add a charset declaration and check that both characters display.</li>
+                <li>Find the charset declaration in View Source and check that it is near the start of the head.</li>
             </ul>
         </section>
     </main>

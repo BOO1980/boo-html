@@ -4,15 +4,25 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>What is the difference between Presentational and Semantic HTML</title>
+    <title>Presentational and Semantic HTML</title>
     <link rel="stylesheet" href="../assets/style.css" />
 </head>
 
 <body data-page="presentation-and-semantic">
     <header class="topic-bar">
         <div class="topic-bar__title">
-            <h1>What is the difference between Presentational and Semantic HTML</h1>
+            <h1>Presentational and Semantic HTML</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -49,6 +59,55 @@
                     Presentational HTML can make it difficult to change the visual appearance of a website, while Semantic HTML allows for easier updates and changes to the design without affecting the underlying structure.</li>
                 <li>
                 <li>Many Presentational HTML are deprecayed, which means they are outdated and no longer recommended</li>>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Semantic meaning</li>
+                <li>Visual presentation</li>
+                <li>CSS styling</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;strong&gt;</code></li>
+                <li><code>&lt;em&gt;</code></li>
+                <li><code>&lt;span&gt;</code></li>
+                <li><code>class</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; The trail is closed.&lt;/p&gt;
+&lt;p&gt;Meet at the &lt;span class="meeting-point"&gt;north gate&lt;/span&gt;.&lt;/p&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>What meaning does strong add to the warning?</li>
+                <li>Where would you define the visual style for the meeting point?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-semantics.html">Semantics</a></li>
+                <li><a href="html-strong-and-bring-attention-elements.html">Strong and Bring Attention Elements</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Mark a warning with <code>strong</code> and add visual colour in CSS. Disable the CSS and check that the warning is still understandable.</li>
+                <li>Find an element used only for appearance in a sample page and move the visual formatting into CSS.</li>
             </ul>
         </section>
     </main>

@@ -1,6 +1,52 @@
+const notesPath = new URL('../html-notes/', document.currentScript.src).pathname;
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.location.pathname.startsWith(notesPath)) {
+    const header = document.querySelector('.topic-bar');
+    if (header) {
+      const syncHeaderHeight = () => {
+        document.body.style.setProperty('--topic-bar-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+      };
+      syncHeaderHeight();
+      new ResizeObserver(syncHeaderHeight).observe(header);
+    }
+    setupNoteSections();
+  }
   setupQuickLinksHighlight();
 });
+
+function setupNoteSections() {
+  const sections = [...document.querySelectorAll('main.content > section')];
+  const defaultSection = sections.find((section) => section.id === 'overview') ?? sections[0];
+
+  for (const section of sections) {
+    const heading = section.querySelector(':scope > h2, :scope > h3');
+    if (!heading) continue;
+
+    const details = document.createElement('details');
+    details.className = 'note-disclosure';
+    details.open = section === defaultSection;
+    const summary = document.createElement('summary');
+    summary.append(heading);
+    details.append(summary, ...section.childNodes);
+    section.append(details);
+  }
+
+  function revealSection(hash) {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    const details = target?.closest('.note-disclosure')
+      ?? target?.querySelector(':scope > .note-disclosure');
+    if (details) details.open = true;
+  }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealSection(link.hash);
+  });
+  window.addEventListener('hashchange', () => revealSection(window.location.hash));
+  revealSection(window.location.hash);
+}
 
 function setupQuickLinksHighlight() {
   const quickLinks = Array.from(document.querySelectorAll(".quick-links a[href^='#']"));

@@ -13,6 +13,16 @@
         <div class="topic-bar__title">
             <h1>Semantic HTML</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -54,6 +64,58 @@
                 <li>
                     The div element is one the very few that does not have semantic meaning
                 </li>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Semantic markup</li>
+                <li>Landmark</li>
+                <li>Standalone content</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;main&gt;</code></li>
+                <li><code>&lt;article&gt;</code></li>
+                <li><code>&lt;section&gt;</code></li>
+                <li><code>&lt;nav&gt;</code></li>
+                <li><code>&lt;div&gt;</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;article&gt;
+  &lt;h2&gt;Garden club update&lt;/h2&gt;
+  &lt;p&gt;Our next meeting is on Friday.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>Why might article fit a standalone update?</li>
+                <li>When would a div be a better choice for grouping content?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-presentation-and-semantic.html">Presentation and Semantic</a></li>
+                <li><a href="html-html5-elements.html">HTML5 Elements</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Mark up a short news page using <code>main</code>, <code>article</code>, and <code>nav</code> for their respective content.</li>
+                <li>Review a page that uses several <code>div</code> elements and replace one with a semantic element that describes its role.</li>
             </ul>
         </section>
     </main>

@@ -92,17 +92,32 @@
     }));
   }
 
-  async function loadPage(entry) {
-    const response = await fetch(entry.url);
+  async function fetchPage(url) {
+    const response = await fetch(url);
     if (!response.ok) throw new Error('Could not load page text');
 
-    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    return new DOMParser().parseFromString(await response.text(), 'text/html');
+  }
+
+  function pageText(page) {
     const content = page.body;
     content.querySelectorAll('script, style, template, noscript, nav, [hidden]').forEach((element) => element.remove());
     const walker = page.createTreeWalker(content, NodeFilter.SHOW_TEXT);
     const parts = [];
     while (walker.nextNode()) parts.push(walker.currentNode.textContent);
-    const text = [page.title, ...parts].join(' ').replace(/\s+/g, ' ').trim();
+    return [page.title, ...parts].join(' ').replace(/\s+/g, ' ').trim();
+  }
+
+  async function loadPage(entry) {
+    const page = await fetchPage(entry.url);
+    let text = pageText(page);
+    const preview = page.querySelector('iframe.exercise-preview[src]');
+    if (preview) {
+      const projectUrl = new URL(preview.getAttribute('src'), entry.url);
+      if (projectUrl.origin === projectRoot.origin) {
+        text += ' ' + pageText(await fetchPage(projectUrl));
+      }
+    }
     return { text, searchableText: text.toLowerCase() };
   }
 

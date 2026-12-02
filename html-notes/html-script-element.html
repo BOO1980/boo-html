@@ -13,6 +13,16 @@
         <div class="topic-bar__title">
             <h1>Script Element</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -34,6 +44,56 @@
                </li>
                <li>The script element can also have attributes like async and defer to control the loading and execution of scripts.</li>
                <li>Using async allows the script to load asynchronously, while defer ensures the script executes after the document has been parsed.</li>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>External script</li>
+                <li>Inline script</li>
+                <li>Deferred execution</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;script&gt;</code></li>
+                <li><code>src</code></li>
+                <li><code>defer</code></li>
+                <li><code>async</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;head&gt;
+  &lt;script src="gallery.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>What does src identify on this script element?</li>
+                <li>When does a deferred script run relative to HTML parsing?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-boilerplate.html">Boilerplate</a></li>
+                <li><a href="html-link-element.html">Link Element</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Link a local JavaScript file with <code>defer</code> and use it to update a paragraph after the page is parsed.</li>
+                <li>Move the script into the head without <code>defer</code> and compare when it can find the paragraph. Restore <code>defer</code> afterwards.</li>
             </ul>
         </section>
     </main>

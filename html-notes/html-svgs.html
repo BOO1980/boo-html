@@ -13,6 +13,16 @@
         <div class="topic-bar__title">
             <h1>SVG</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -33,6 +43,59 @@
                <li>SVG files are typically smaller than raster images for complex graphics.</li>
                <li>Tools like Adobe Illustrator and Inkscape can create and edit SVG files.</li>
                </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Scalable vector graphics</li>
+                <li>Coordinate system</li>
+                <li>Accessible name</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;svg&gt;</code></li>
+                <li><code>&lt;circle&gt;</code></li>
+                <li><code>&lt;title&gt;</code></li>
+                <li><code>viewBox</code></li>
+                <li><code>aria-labelledby</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;svg viewBox="0 0 100 100" width="100" role="img"
+     aria-labelledby="circle-title"&gt;
+  &lt;title id="circle-title"&gt;Blue circle&lt;/title&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="royalblue" /&gt;
+&lt;/svg&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>What coordinate system does viewBox define here?</li>
+                <li>Which attributes set the circle's centre and radius?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-images.html">Images</a></li>
+                <li><a href="html-media-optimization.html">Media Optimization</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Draw a rectangle and circle inside an inline SVG using a <code>viewBox</code>.</li>
+                <li>Change the displayed width and check that both shapes scale together. Add a <code>title</code> that describes the graphic.</li>
+            </ul>
         </section>
     </main>
 

@@ -13,6 +13,16 @@
         <div class="topic-bar__title">
             <h1>Open Graph Tag</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -31,6 +41,60 @@
                  <li>Using Open Graph tags can enhance the visibility and click-through rate of your links on social media.</li>
                  <li>They are particularly useful for improving the appearance of shared content on platforms like Facebook, Twitter, and LinkedIn.</li>
               </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Social preview</li>
+                <li>Metadata</li>
+                <li>Open Graph</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;meta&gt;</code></li>
+                <li><code>property</code></li>
+                <li><code>content</code></li>
+                <li><code>og:title</code></li>
+                <li><code>og:description</code></li>
+                <li><code>og:image</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;head&gt;
+  &lt;meta property="og:title" content="Garden guide"&gt;
+  &lt;meta property="og:description" content="A guide to planting seeds."&gt;
+  &lt;meta property="og:image" content="https://example.com/garden.jpg"&gt;
+&lt;/head&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>Which property supplies the preview image?</li>
+                <li>Where do Open Graph meta tags belong?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-meta-element.html">Meta Element</a></li>
+                <li><a href="html-boilerplate.html">Boilerplate</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Add Open Graph title, description, and image metadata to a practice page.</li>
+                <li>Inspect the page source and check that <code>og:image</code> uses an absolute URL and that the metadata is in the head.</li>
+            </ul>
         </section>
     </main>
 

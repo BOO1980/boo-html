@@ -13,6 +13,16 @@
         <div class="topic-bar__title">
             <h1>Description Lists</h1>
         </div>
+
+        <nav class="quick-links" aria-label="On this page">
+            <a href="#overview">Overview</a>
+            <a href="#keywords">Keywords</a>
+            <a href="#codekeywords">Code Keywords</a>
+            <a href="#codeexamples">Code Examples</a>
+            <a href="#questions">Questions</a>
+            <a href="#resources">Resources</a>
+            <a href="#todo">TODO</a>
+        </nav>
     </header>
     <div id="sidebar-mount"></div>
 
@@ -28,6 +38,58 @@
                 <strong>HTML Structure:</strong> The structure consists of <code>&lt;dl&gt;</code> for the description list, <code>&lt;dt&gt;</code> for the term, and <code>&lt;dd&gt;</code> for the description.</li>
             <li>
             <li>Decription lists are perfect for presenting terms and Definitions in an organsed and easy to read format, like in a glossary</li>
+            </ul>
+        </section>
+
+        <section id="keywords">
+            <h2>Keywords</h2>
+            <ul>
+                <li>Term</li>
+                <li>Description</li>
+                <li>Name-value pair</li>
+            </ul>
+        </section>
+
+        <section id="codekeywords">
+            <h2>Code Keywords</h2>
+            <ul>
+                <li><code>&lt;dl&gt;</code></li>
+                <li><code>&lt;dt&gt;</code></li>
+                <li><code>&lt;dd&gt;</code></li>
+            </ul>
+        </section>
+
+        <section id="codeexamples">
+            <h2>Code Examples</h2>
+            <pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;The markup language used to structure web pages.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;The language used to style web pages.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+        </section>
+
+        <section id="questions">
+            <h2>Questions</h2>
+            <ul>
+                <li>Which element identifies a term and which supplies its description?</li>
+                <li>When would you choose a description list over a bulleted list?</li>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <ul>
+                <li><a href="html-lists.html">Lists</a></li>
+                <li><a href="html-semantics.html">Semantics</a></li>
+            </ul>
+        </section>
+
+        <section id="todo">
+            <h2>TODO</h2>
+            <ul>
+                <li>Build a small glossary with three <code>dt</code> terms and matching <code>dd</code> descriptions.</li>
+                <li>Create a second list where one term has two descriptions, then inspect the HTML structure.</li>
             </ul>
         </section>
     </main>
