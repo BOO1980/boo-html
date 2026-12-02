@@ -77,9 +77,9 @@
     const notesDirectory = new URL('../html-notes/', window.location.href);
     let notes = [];
 
-    function noteUrl(value) {
+    function noteUrl(value, base = window.location.href) {
       try {
-        const url = new URL(value, window.location.href);
+        const url = base ? new URL(value, base) : new URL(value);
         return url.protocol === 'http:' || url.protocol === 'https:' ? url : null;
       } catch {
         return null;
@@ -107,6 +107,15 @@
       updateCount();
     }
 
+    function showLessonLink(row, note) {
+      const link = row.querySelector('.tracker-lesson-link');
+      const lesson = note.lesson && noteUrl(note.lesson, null);
+      if (!lesson) return;
+      link.href = lesson.href;
+      link.setAttribute('aria-label', 'Open freeCodeCamp lesson: ' + note.title);
+      link.hidden = false;
+    }
+
     function addRow(note) {
       const row = template.content.firstElementChild.cloneNode(true);
       const link = row.querySelector('a');
@@ -114,6 +123,7 @@
       row.querySelector('h3').textContent = note.title;
       link.href = note.href;
       link.setAttribute('aria-label', 'Open note: ' + note.title);
+      showLessonLink(row, note);
       button.setAttribute('aria-label', 'Complete: ' + note.title);
       button.setAttribute('aria-pressed', String(Boolean(note.complete)));
       button.addEventListener('click', () => {
@@ -124,7 +134,26 @@
       list.append(row);
     }
 
-    for (const note of notes) addRow(note);
+    const titleKey = title => title.trim().toLowerCase().replace(/\?$/, '');
+    const lessonLinks = new Map([...document.querySelectorAll('[data-note-lesson]')]
+      .map(link => [titleKey(link.dataset.noteLesson), link]));
+    let linksRestored = false;
+    for (const note of notes) {
+      const lesson = lessonLinks.get(titleKey(note.title));
+      if (lesson) {
+        const projectNote = lesson.dataset.projectNote && noteUrl(lesson.dataset.projectNote);
+        if (projectNote && note.href !== projectNote.href) {
+          note.href = projectNote.href;
+          linksRestored = true;
+        }
+        if (!note.lesson) {
+          note.lesson = lesson.href;
+          linksRestored = true;
+        }
+      }
+      addRow(note);
+    }
+    if (linksRestored) saveNotes();
     updateCount();
     if (!notes.length) status.textContent = 'Add a freeCodeCamp lesson and link it to your note.';
     form.hidden = false;
@@ -133,17 +162,33 @@
       const title = form.elements.title.value.trim();
       const value = form.elements.link.value.trim();
       const url = value ? noteUrl(value) : null;
+      const lessonValue = form.elements.lesson.value.trim();
+      const lesson = lessonValue ? noteUrl(lessonValue, null) : null;
       if (!title || !url) {
         status.textContent = 'Enter a lesson title and a valid page link.';
         return;
       }
-      if (notes.some(note => note.title === title && note.href === url.href)) {
-        status.textContent = 'That lesson and link are already in your list.';
+      if (lessonValue && !lesson) {
+        status.textContent = 'Enter a full website URL starting with https:// or http://.';
+        return;
+      }
+      const existingIndex = notes.findIndex(note => note.title === title && note.href === url.href);
+      if (existingIndex !== -1) {
+        const existing = notes[existingIndex];
+        if (lesson && existing.lesson !== lesson.href) {
+          existing.lesson = lesson.href;
+          showLessonLink(list.children[existingIndex], existing);
+          saveNotes();
+          form.reset();
+          status.textContent = 'Lesson link updated.';
+        } else {
+          status.textContent = 'That lesson and link are already in your list.';
+        }
         return;
       }
       const localNote = url.origin === notesDirectory.origin && url.pathname.startsWith(notesDirectory.pathname);
       const previousKey = 'html-vault:tracker:note:' + url.pathname.slice(notesDirectory.pathname.length);
-      const note = {title, href: url.href, complete: localNote && readProgress(previousKey) === 1};
+      const note = {title, href: url.href, lesson: lesson?.href, complete: localNote && readProgress(previousKey) === 1};
       notes.push(note);
       addRow(note);
       saveNotes();

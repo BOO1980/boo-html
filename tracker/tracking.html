@@ -114,8 +114,12 @@
             </div>
             <ul class="tracker-history-links">
               <li><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-understanding-html-attributes/what-is-html"
+                  data-note-lesson="What Role Does HTML Play on the Web?"
+                  data-project-note="../html-notes/html-overview.html"
                   target="_blank" rel="noopener noreferrer">HTML on the web</a></li>
               <li><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-understanding-html-attributes/what-are-attributes"
+                  data-note-lesson="What Are Attributes, and How Do They Work?"
+                  data-project-note="../html-notes/html-attributes.html"
                   target="_blank" rel="noopener noreferrer">How attributes work</a></li>
             </ul>
           </li>
@@ -168,6 +172,9 @@
           <label>Link to your note
             <input name="link" required placeholder="../html-notes/html-overview.html" />
           </label>
+          <label>Link to the freeCodeCamp lesson (optional)
+            <input name="lesson" type="url" placeholder="https://www.freecodecamp.org/learn/…" />
+          </label>
           <button type="submit">Add note</button>
         </form>
         <p id="tracker-notes-status" role="status"></p>
@@ -178,6 +185,7 @@
         <li class="tracker-note-row">
           <h3></h3>
           <a>Open note</a>
+          <a class="tracker-lesson-link" target="_blank" rel="noopener noreferrer" hidden>Open lesson</a>
           <button type="button" aria-pressed="false">Complete</button>
         </li>
       </template>
