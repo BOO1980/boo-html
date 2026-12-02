@@ -20,6 +20,7 @@
         <a href="#overview">Overview</a>
         <a href="#fcc-next">Activities</a>
         <a href="#fcc">History</a>
+        <a href="#completed-notes">Completed notes</a>
         <a href="#older">Older notes</a>
         <a href="#todo">TODO</a>
       </nav>
@@ -154,6 +155,23 @@
           </li>
         </ul>
       </details>
+    </section>
+
+    <section id="completed-notes" aria-labelledby="completed-notes-title">
+      <h2 id="completed-notes-title">Completed notes</h2>
+      <details>
+        <summary>freeCodeCamp <span id="note-completion-count" role="status"></span></summary>
+        <p id="tracker-notes-status" role="status"></p>
+        <ul id="tracker-notes" class="tracker-history"></ul>
+        <noscript><p>JavaScript is needed to track notes. <a href="../html-notes/index.html">Browse HTML notes</a>.</p></noscript>
+      </details>
+      <template id="tracker-note-template">
+        <li class="tracker-note-row">
+          <h3></h3>
+          <a>Open note</a>
+          <button type="button" aria-pressed="false">Complete</button>
+        </li>
+      </template>
     </section>
 
     <section id="older" aria-labelledby="older-title">

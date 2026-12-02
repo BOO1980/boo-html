@@ -435,6 +435,47 @@ pre code {
   font-size: 0.9rem;
 }
 
+.tracker-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-top: 1px solid #e4e4ee;
+}
+
+.tracker-note-row h3 {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.tracker-note-row a {
+  color: #353579;
+}
+
+.tracker-note-row button {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #777;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tracker-note-row button[aria-pressed="true"] {
+  border-color: #24613a;
+  background: #e7f5eb;
+  color: #24613a;
+}
+
+.tracker-note-row button[aria-pressed="true"]::before {
+  content: '✓ ';
+}
+
 .exercise-preview {
   display: block;
   width: 100%;
