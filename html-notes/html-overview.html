@@ -44,7 +44,7 @@
       <h2>What is HTML?</h2>
       <ul>
         <!-- WHAT HTML IS -->
-        <li>HTML stands for Hyper Text Markup Language</li>
+        <li>HTML stands for HyperText Markup Language.</li>
         <li>HTML is the standard markup language for creating Web pages.</li>
         <li>With HTML you can create your own website</li>
 
@@ -52,14 +52,14 @@
         <li>HTML describes the structure of a Web page</li>
         <li>HTML represents the content and structure of a webpage through the use of elements</li>
         <li>
-          When you visit a website and see content like paragraphs, headings, links, images, and videos; that's HTML.
+          HTML elements mark up content such as headings, paragraphs, links, images, and videos.
         </li>
 
         <!-- ELEMENTS & TAGS -->
         <li>HTML consists of a series of elements</li>
         <li>HTML elements tell the browser how to display the content</li>
         <li>
-          HTML elements have opening tags like <code>&lt;h1&gt;</code> and closing tags like <code>&lt;/h1&gt;</code>.
+          Most elements have an opening tag such as <code>&lt;h1&gt;</code> and a closing tag such as <code>&lt;/h1&gt;</code>.
           The text an element will display goes between its opening and closing tags.
         </li>
         <li>
@@ -79,19 +79,12 @@
           Notice that this image element does not have the closing tag and it does not have any content. Void elements
           cannot have any content and only have a start tag.
         </li>
-        <li>Sometimes you will see void elements that use a / before the &gt; like this:</li>
-        <li>
-          While many code formatters like Prettier will choose to include the / in void elements, the HTML spec states
-          that the presence of the / "does not mark the start tag as self-closing but instead is unnecessary and has
-          no effect of any kind".
-        </li>
+        <li>The optional slash in <code>&lt;img /&gt;</code> has no effect in HTML. You may see either form.</li>
 
         <!-- ATTRIBUTES -->
-        <li>HTML elements can have attributes</li>
-        <li>
-          If you wanted to display an image, you will need to include a couple of attributes inside your image
-          element. An attribute is a special value used to adjust the behavior for an HTML element.
-        </li>
+        <li>Attributes go in the opening tag and supply information or change how an element works.</li>
+        <li>On <code>&lt;img&gt;</code>, <code>src</code> identifies the image URL and <code>alt</code> supplies a
+          text alternative. Browsers can show the alternative when the image fails to load.</li>
 
         <!-- NESTING & INDENTATION -->
         <li>Putting elements inside other elements is called nesting</li>
@@ -133,18 +126,15 @@
 
         <!-- ANALOGY -->
         <li>
-          HTML represents the blocks, concrete, and irons that make up the walls. It's the foundation that makes the
-          building strong. CSS represents the interior and exterior design that makes the house look beautiful.
-          JavaScript represents the electrical and water system that ensures uninterrupted access to water and
-          electricity.
+          HTML provides the content and structure, CSS controls its presentation, and JavaScript adds interactivity.
+          Think of a building's structure, its finishes, and the systems people use to control it.
         </li>
 
         <!-- WHEN HTML ALONE IS ENOUGH -->
         <li>
           So, you might be wondering if HTML by itself is enough to build a website. Well, the answer is: it depends.
           If you're building a small practice project that only displays text and images, HTML alone might be
-          sufficient. However, if you're creating a modern professional website, you will need to have HTML, CSS, and
-          JavaScript.
+          sufficient. Add CSS when you need custom styling and JavaScript when the page needs scripted interactivity.
         </li>
       </ul>
     </section>
@@ -205,6 +195,10 @@
 
       <h3>Image Example</h3>
       <pre><code>&lt;img src="cat.jpg" alt="A cute cat"&gt;</code></pre>
+
+      <h3>Heading and Paragraph</h3>
+      <pre><code>&lt;h1&gt;Garden Club&lt;/h1&gt;
+&lt;p&gt;Our next meeting is on Friday.&lt;/p&gt;</code></pre>
 
       <h3>Link Example</h3>
       <pre><code>&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;</code></pre>
@@ -330,6 +324,8 @@
     <section id="todo">
       <h2>TODO</h2>
       <ul>
+        <li>Edit the text inside the heading and paragraph example, then reload to see the change.</li>
+        <li>Try two image URLs in <code>src</code>. Use an invalid URL and check what happens to the <code>alt</code> text.</li>
         <li>Review and add more code examples</li>
         <li>Review and add more questions</li>
         <li>Review and add more resources</li>
