@@ -118,6 +118,23 @@ body {
 }
 
 /* Current page highlight (sidebar) */
+.notes-shortcut {
+  padding-bottom: 0.4rem;
+}
+
+.notes-shortcut a {
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 700;
+}
+
+.notes-categories {
+  padding: 0 0.5rem 0.5rem;
+}
+
+.notes-categories summary {
+  font-size: 0.9rem;
+}
+
 .nav-list a.active-page {
   background: rgba(255, 255, 255, 0.12);
   outline: 2px solid rgba(255, 107, 107, 0.7);
@@ -245,6 +262,58 @@ pre {
 pre code {
   display: block;
   padding: 12px;
+}
+
+.notes-filter label {
+  display: block;
+  font-weight: 700;
+}
+
+.notes-filter input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #777;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.notes-filter-status {
+  margin: 0.35rem 0 1rem;
+}
+
+.notes-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.notes-group {
+  padding: 0.8rem 1rem;
+  border: 1px solid #e4e4ee;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.notes-group h3 {
+  margin-top: 0;
+  color: var(--text);
+}
+
+.notes-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes-group li {
+  margin: 0;
+}
+
+.notes-group a {
+  display: block;
+  padding: 0.35rem 0;
+  color: #353579;
+  overflow-wrap: anywhere;
 }
 
 /* Optional: skip link if you add it */
