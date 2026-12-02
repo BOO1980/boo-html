@@ -161,6 +161,15 @@
       <h2 id="completed-notes-title">Completed notes</h2>
       <details>
         <summary>freeCodeCamp <span id="note-completion-count" role="status"></span></summary>
+        <form id="tracker-note-form" class="tracker-note-form" hidden>
+          <label>freeCodeCamp lesson title
+            <input name="title" required placeholder="What Role Does HTML Play on the Web?" />
+          </label>
+          <label>Link to your note
+            <input name="link" required placeholder="../html-notes/html-overview.html" />
+          </label>
+          <button type="submit">Add note</button>
+        </form>
         <p id="tracker-notes-status" role="status"></p>
         <ul id="tracker-notes" class="tracker-history"></ul>
         <noscript><p>JavaScript is needed to track notes. <a href="../html-notes/index.html">Browse HTML notes</a>.</p></noscript>

@@ -67,61 +67,89 @@
     }
   }
 
-  async function loadNotes() {
+  function setupNotes() {
+    const form = document.getElementById('tracker-note-form');
     const list = document.getElementById('tracker-notes');
     const count = document.getElementById('note-completion-count');
     const status = document.getElementById('tracker-notes-status');
     const template = document.getElementById('tracker-note-template');
-    const indexUrl = new URL('../html-notes/index.html', window.location.href);
-    status.textContent = 'Loading notes…';
+    const storageKey = 'html-vault:tracker:manual-notes';
+    const notesDirectory = new URL('../html-notes/', window.location.href);
+    let notes = [];
+
+    function noteUrl(value) {
+      try {
+        const url = new URL(value, window.location.href);
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url : null;
+      } catch {
+        return null;
+      }
+    }
 
     try {
-      const response = await fetch(indexUrl);
-      if (!response.ok) throw new Error('Could not load notes');
-      const catalog = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const entries = [...catalog.querySelectorAll('.notes-group li > a[href]')];
-      if (!entries.length) throw new Error('Note list is empty');
-
-      let completed = 0;
-      const updateCount = () => {
-        count.textContent = `(${completed} of ${entries.length} complete)`;
-      };
-
-      for (const entry of entries) {
-        const title = entry.textContent.trim();
-        const url = new URL(entry.getAttribute('href'), indexUrl);
-        const key = 'html-vault:tracker:note:' + entry.getAttribute('href');
-        const row = template.content.firstElementChild.cloneNode(true);
-        const link = row.querySelector('a');
-        const button = row.querySelector('button');
-        let isComplete = readProgress(key) === 1;
-        completed += Number(isComplete);
-
-        row.querySelector('h3').textContent = title;
-        link.href = url.href;
-        link.setAttribute('aria-label', 'Open note: ' + title);
-        button.setAttribute('aria-label', 'Complete: ' + title);
-        button.setAttribute('aria-pressed', String(isComplete));
-        button.addEventListener('click', () => {
-          isComplete = !isComplete;
-          completed += isComplete ? 1 : -1;
-          button.setAttribute('aria-pressed', String(isComplete));
-          saveProgress(key, Number(isComplete));
-          updateCount();
-          if (!storageAvailable) render();
-        });
-        list.append(row);
+      const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+      if (Array.isArray(saved)) {
+        notes = saved.filter(note => typeof note?.title === 'string'
+          && typeof note.href === 'string' && noteUrl(note.href));
       }
-      updateCount();
-      status.hidden = true;
-      if (!storageAvailable) render();
     } catch {
-      status.textContent = 'The note list could not be loaded.';
-      const link = document.createElement('a');
-      link.href = indexUrl.href;
-      link.textContent = 'Browse HTML notes';
-      status.append(' ', link);
+      storageAvailable = false;
     }
+
+    function updateCount() {
+      const completed = notes.filter(note => note.complete).length;
+      count.textContent = '(' + completed + ' of ' + notes.length + ' complete)';
+    }
+
+    function saveNotes() {
+      saveProgress(storageKey, JSON.stringify(notes));
+      if (!storageAvailable) render();
+      updateCount();
+    }
+
+    function addRow(note) {
+      const row = template.content.firstElementChild.cloneNode(true);
+      const link = row.querySelector('a');
+      const button = row.querySelector('button');
+      row.querySelector('h3').textContent = note.title;
+      link.href = note.href;
+      link.setAttribute('aria-label', 'Open note: ' + note.title);
+      button.setAttribute('aria-label', 'Complete: ' + note.title);
+      button.setAttribute('aria-pressed', String(Boolean(note.complete)));
+      button.addEventListener('click', () => {
+        note.complete = !note.complete;
+        button.setAttribute('aria-pressed', String(note.complete));
+        saveNotes();
+      });
+      list.append(row);
+    }
+
+    for (const note of notes) addRow(note);
+    updateCount();
+    if (!notes.length) status.textContent = 'Add a freeCodeCamp lesson and link it to your note.';
+    form.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const title = form.elements.title.value.trim();
+      const value = form.elements.link.value.trim();
+      const url = value ? noteUrl(value) : null;
+      if (!title || !url) {
+        status.textContent = 'Enter a lesson title and a valid page link.';
+        return;
+      }
+      if (notes.some(note => note.title === title && note.href === url.href)) {
+        status.textContent = 'That lesson and link are already in your list.';
+        return;
+      }
+      const localNote = url.origin === notesDirectory.origin && url.pathname.startsWith(notesDirectory.pathname);
+      const previousKey = 'html-vault:tracker:note:' + url.pathname.slice(notesDirectory.pathname.length);
+      const note = {title, href: url.href, complete: localNote && readProgress(previousKey) === 1};
+      notes.push(note);
+      addRow(note);
+      saveNotes();
+      form.reset();
+      status.textContent = 'Note added.';
+    });
   }
 
   for (const activity of activities) {
@@ -138,5 +166,5 @@
   }
   storageStatus.hidden = false;
   render();
-  loadNotes();
+  setupNotes();
 })();

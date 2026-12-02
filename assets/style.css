@@ -456,7 +456,33 @@ pre code {
   color: #353579;
 }
 
-.tracker-note-row button {
+.tracker-note-form {
+  margin-top: 0.75rem;
+}
+
+.tracker-note-form:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 0.9rem;
+}
+
+.tracker-note-form label {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.tracker-note-form input {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #777;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.tracker-note-row button,
+.tracker-note-form button {
   padding: 0.25rem 0.65rem;
   border: 1px solid #777;
   border-radius: 8px;
