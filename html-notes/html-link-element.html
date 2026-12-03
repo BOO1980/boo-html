@@ -32,11 +32,7 @@
         <section id="overview">
             <h2>Overview</h2>
             <ul>
-                <li>The link element is used to link to other pages or resources</li>
-                <li>
-                    The link element is a self-closing tag, meaning it does not have a
-                    closing tag
-                </li>
+                <li><code>&lt;link&gt;</code> is a void element. It has a start tag and no content or end tag.</li>
                 <li>
                     The link element is used to link to external stylesheets, favicons, and
                     other resources
@@ -53,8 +49,7 @@
                     between the current document and the linked resource
                 </li>
                 <li>
-                    A Flavicon is a small icon that represents your website in the browser
-                    tab and bookmarks
+                    A favicon is a small icon that represents your website in browser tabs and bookmarks.
                 </li>
             </ul>
         </section>
@@ -107,7 +102,9 @@
                 <li>
                     <code>head</code>
                 </li>
-                <li>preconnect</li>
+                <li><code>preconnect</code></li>
+                <li><code>crossorigin</code></li>
+                <li><code>icon</code></li>
             </ul>
         </section>
 
@@ -117,18 +114,20 @@
                 The link element is used to link to an external stylesheet and should be
                 placed inside the head element of the HTML document.
             </p>
-            <pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+            <pre><code>&lt;link rel="stylesheet" href="./styles.css"&gt;</code></pre>
             <p>
-                Often you will see multiple link elements inside a professional codebase
-                to different stlyesheets, fonts and icons
+                The <code>./</code> in <code>href="./styles.css"</code> points to the current directory. See
+                <a href="html-absolute-and-relative-paths.html">Absolute and Relative Paths</a> for more examples.
             </p>
+            <h3>Google Fonts</h3>
+            <p><code>rel="preconnect"</code> asks the browser to start connecting early. The
+                <code>crossorigin</code> attribute lets the font preconnect match the later cross-origin font request.</p>
             <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link rel="preconnect" href="https://fonts.gstatic.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+CU:wght@100..400&amp;display=swap"&gt;</code></pre>
-            <p>
-                Google fonts are a free set of open source custom fonts that you can use
-                in any project
-            </p>
+            <h3>Favicon</h3>
+            <p>Place this in <code>&lt;head&gt;</code> to link to the icon for the browser tab.</p>
+            <pre><code>&lt;link rel="icon" href="favicon.ico"&gt;</code></pre>
         </section>
 
         <section id="questions">

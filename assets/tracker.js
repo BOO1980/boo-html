@@ -135,12 +135,17 @@
     }
 
     const titleKey = title => title.trim().toLowerCase().replace(/\?$/, '');
-    const lessonLinks = new Map([...document.querySelectorAll('[data-note-lesson]')]
-      .map(link => [titleKey(link.dataset.noteLesson), link]));
+    const lessonLinks = [...document.querySelectorAll('[data-note-lesson]')];
     let linksRestored = false;
     for (const note of notes) {
-      const lesson = lessonLinks.get(titleKey(note.title));
+      const key = titleKey(note.title);
+      const lesson = lessonLinks.find(link => titleKey(link.dataset.noteLesson) === key
+        || (link.dataset.noteAlias && (titleKey(link.dataset.noteAlias) === key || link.href === note.lesson)));
       if (lesson) {
+        if (lesson.dataset.noteAlias && note.title !== lesson.dataset.noteLesson) {
+          note.title = lesson.dataset.noteLesson;
+          linksRestored = true;
+        }
         const projectNote = lesson.dataset.projectNote && noteUrl(lesson.dataset.projectNote);
         if (projectNote && note.href !== projectNote.href) {
           note.href = projectNote.href;
