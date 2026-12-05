@@ -396,8 +396,8 @@ pre code {
 .tracker-history-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1.25rem;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
   margin: 0;
   padding: 0.65rem 0;
   border-top: 1px solid #e4e4ee;
@@ -420,7 +420,6 @@ pre code {
 
 .tracker-history-links {
   display: flex;
-  flex: 1 1 19rem;
   flex-wrap: wrap;
   gap: 0.2rem 0.9rem;
   margin: 0;
@@ -482,7 +481,8 @@ pre code {
 }
 
 .tracker-note-row button,
-.tracker-note-form button {
+.tracker-note-form button,
+.tracker-activity-edit {
   padding: 0.25rem 0.65rem;
   border: 1px solid #777;
   border-radius: 8px;
@@ -492,13 +492,15 @@ pre code {
   cursor: pointer;
 }
 
-.tracker-note-row button[aria-pressed="true"] {
+.tracker-note-row button[aria-pressed="true"],
+.tracker-activity-edit[aria-pressed="true"] {
   border-color: #24613a;
   background: #e7f5eb;
   color: #24613a;
 }
 
-.tracker-note-row button[aria-pressed="true"]::before {
+.tracker-note-row button[aria-pressed="true"]::before,
+.tracker-activity-edit[aria-pressed="true"]::before {
   content: '✓ ';
 }
 

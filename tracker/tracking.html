@@ -18,11 +18,10 @@
 
       <nav class="quick-links" aria-label="On this page">
         <a href="#overview">Overview</a>
-        <a href="#fcc-next">Activities</a>
-        <a href="#fcc">History</a>
-        <a href="#completed-notes">Completed notes</a>
+        <a href="#fcc-next">Activity progress</a>
+        <a href="#fcc">Activities</a>
+        <a href="#completed-notes">Notes</a>
         <a href="#older">Older notes</a>
-        <a href="#todo">TODO</a>
       </nav>
     </div>
   </header>
@@ -83,9 +82,17 @@
     </section>
 
     <section id="fcc" class="card" aria-labelledby="fcc-title">
-      <h2 id="fcc-title">Completed activities</h2>
+      <h2 id="fcc-title">Activities</h2>
       <details>
-        <summary>View freeCodeCamp history</summary>
+        <summary>freeCodeCamp <span id="activity-completion-count" role="status"></span></summary>
+        <form id="tracker-activity-form" class="tracker-note-form" hidden>
+          <label>Activity title <input name="title" required /></label>
+          <label>Activity link <input name="link" required /></label>
+          <label>Total steps <input name="total" type="number" min="1" step="1" value="1" required /></label>
+          <button type="submit">Add activity</button>
+          <button type="button" id="tracker-activity-cancel" hidden>Cancel edit</button>
+        </form>
+        <p id="tracker-activity-status" role="status"></p>
 
         <ul class="tracker-history">
           <li class="tracker-history-row">
@@ -142,12 +149,43 @@
           </li>
         </ul>
       </details>
+      <template id="tracker-activity-template">
+        <li class="tracker-history-row">
+          <div>
+            <h3></h3>
+            <p></p>
+          </div>
+          <a target="_blank" rel="noopener noreferrer">Open activity</a>
+        </li>
+      </template>
     </section>
 
     <section id="completed-notes" aria-labelledby="completed-notes-title">
-      <h2 id="completed-notes-title">Completed notes</h2>
+      <h2 id="completed-notes-title">Notes</h2>
       <details>
         <summary>freeCodeCamp <span id="note-completion-count" role="status"></span></summary>
+        <ul id="tracker-notes" class="tracker-history">
+          <li class="tracker-note-row">
+            <h3>Div elements</h3>
+            <a href="../html-notes/html-div.html">Open note</a>
+            <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-html-fundamentals/what-are-div-elements" target="_blank" rel="noopener noreferrer">Open lesson</a>
+          </li>
+          <li class="tracker-note-row">
+            <h3>IDs and classes</h3>
+            <a href="../html-notes/html-attributes.html">Open note</a>
+            <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-html-fundamentals/what-are-ids-and-classes" target="_blank" rel="noopener noreferrer">Open lesson</a>
+          </li>
+          <li class="tracker-note-row">
+            <h3>HTML entities</h3>
+            <a href="../html-notes/html-entities.html">Open note</a>
+            <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-html-fundamentals/what-are-html-entities" target="_blank" rel="noopener noreferrer">Open lesson</a>
+          </li>
+          <li class="tracker-note-row">
+            <h3>The script element</h3>
+            <a href="../html-notes/html-script-element.html">Open note</a>
+            <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-html-fundamentals/what-is-the-role-of-the-script-element-in-html" target="_blank" rel="noopener noreferrer">Open lesson</a>
+          </li>
+        </ul>
         <form id="tracker-note-form" class="tracker-note-form" hidden>
           <label>freeCodeCamp lesson title
             <input name="title" required placeholder="What Role Does HTML Play on the Web?" />
@@ -159,9 +197,9 @@
             <input name="lesson" type="url" placeholder="https://www.freecodecamp.org/learn/…" />
           </label>
           <button type="submit">Add note</button>
+          <button type="button" id="tracker-note-cancel" hidden>Cancel edit</button>
         </form>
         <p id="tracker-notes-status" role="status"></p>
-        <ul id="tracker-notes" class="tracker-history"></ul>
         <noscript><p>JavaScript is needed to track notes. <a href="../html-notes/index.html">Browse HTML notes</a>.</p></noscript>
       </details>
       <template id="tracker-note-template">
@@ -170,6 +208,7 @@
           <a>Open note</a>
           <a class="tracker-lesson-link" target="_blank" rel="noopener noreferrer" hidden>Open lesson</a>
           <button type="button" aria-pressed="false">Complete</button>
+          <button type="button" class="tracker-note-edit">Edit</button>
         </li>
       </template>
     </section>
@@ -826,12 +865,6 @@
         </details>
     </section>
 
-    <section id="todo" class="card" aria-labelledby="todo-title">
-      <h2 id="todo-title">TODO</h2>
-      <ul>
-        <li>Add “HTML Fundamentals” to the tracker.</li>
-      </ul>
-    </section>
   </main>
 
   <script src="../assets/layout.js"></script>
