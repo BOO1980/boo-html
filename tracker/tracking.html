@@ -18,7 +18,6 @@
 
       <nav class="quick-links" aria-label="On this page">
         <a href="#overview">Overview</a>
-        <a href="#fcc-next">Activity progress</a>
         <a href="#fcc">Activities</a>
         <a href="#completed-notes">Notes</a>
         <a href="#older">Older notes</a>
@@ -31,59 +30,13 @@
   <main class="content">
     <section id="overview" class="card" aria-labelledby="overview-title">
       <h2 id="overview-title">Overview</h2>
-      <p id="tracker-summary" role="status">6 completed activities · 5 up next</p>
+      <p id="tracker-summary" role="status">5 completed · 1 up next</p>
       <p id="tracker-storage" hidden>Progress is saved in this browser.</p>
-    </section>
-
-    <section id="fcc-next" class="card" aria-labelledby="fcc-next-title">
-      <h2 id="fcc-next-title">Track freeCodeCamp Activities</h2>
-      <ul class="tracker-queue">
-        <li class="tracker-item" data-activity="bookstore" data-total="16">
-          <div>
-            <h3><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-bookstore-page/step-1"
-                target="_blank" rel="noopener noreferrer">Build a Bookstore Page</a></h3>
-            <p>Workshop · <span class="tracker-status">0 of 16 steps</span></p>
-          </div>
-          <label hidden>Steps completed <input type="number" min="0" max="16" step="1" value="0" aria-label="Steps completed for Build a Bookstore Page" /></label>
-        </li>
-        <li class="tracker-item" data-activity="music-player" data-total="9">
-          <div>
-            <h3><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-html-music-player/step-1"
-                target="_blank" rel="noopener noreferrer">Build an HTML Music Player</a></h3>
-            <p>Workshop · <span class="tracker-status">0 of 9 steps</span></p>
-          </div>
-          <label hidden>Steps completed <input type="number" min="0" max="9" step="1" value="0" aria-label="Steps completed for Build an HTML Music Player" /></label>
-        </li>
-        <li class="tracker-item" data-activity="job-tips" data-total="13">
-          <div>
-            <h3><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-quincys-job-tips/step-1"
-                target="_blank" rel="noopener noreferrer">Build Quincy's Job Tips Page</a></h3>
-            <p>Workshop · <span class="tracker-status">0 of 13 steps</span></p>
-          </div>
-          <label hidden>Steps completed <input type="number" min="0" max="13" step="1" value="0" aria-label="Steps completed for Build Quincy's Job Tips Page" /></label>
-        </li>
-        <li class="tracker-item" data-activity="donation-form" data-total="1">
-          <div>
-            <h3><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-debug-donation-form/debug-donation-form"
-                target="_blank" rel="noopener noreferrer">Debug a Donation Form</a></h3>
-            <p>Lab · <span class="tracker-status">Not started</span></p>
-          </div>
-          <label hidden><input type="checkbox" aria-label="Mark Debug a Donation Form complete" /> Complete</label>
-        </li>
-        <li class="tracker-item" data-activity="audio-controller">
-          <div>
-            <h3><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-accessible-audio-controller/step-1"
-                target="_blank" rel="noopener noreferrer">Build an Accessible Audio Controller</a></h3>
-            <p>Workshop · <span class="tracker-status">Not started</span></p>
-          </div>
-          <label hidden><input type="checkbox" aria-label="Mark Build an Accessible Audio Controller complete" /> Complete</label>
-        </li>
-      </ul>
     </section>
 
     <section id="fcc" class="card" aria-labelledby="fcc-title">
       <h2 id="fcc-title">Activities</h2>
-      <details>
+      <details open>
         <summary>freeCodeCamp <span id="activity-completion-count" role="status"></span></summary>
         <form id="tracker-activity-form" class="tracker-note-form" hidden>
           <label>Activity title <input name="title" required /></label>
@@ -95,6 +48,16 @@
         <p id="tracker-activity-status" role="status"></p>
 
         <ul class="tracker-history">
+          <li id="bookstore" class="tracker-history-row" data-activity="bookstore">
+            <div>
+              <h3>Build a Bookstore Page</h3>
+              <p>16 steps</p>
+            </div>
+            <ul class="tracker-history-links">
+              <li><a href="../html-work/freecodecamp/Build%20a%20Book%20Store/index.html"
+                  target="_blank" rel="noopener noreferrer" aria-label="View project for Build a Bookstore Page">View project</a></li>
+            </ul>
+          </li>
           <li class="tracker-history-row">
             <div>
               <h3>Workshop Curriculum Outline</h3>
@@ -132,7 +95,7 @@
               <p>1 step</p>
             </div>
             <ul class="tracker-history-links">
-              <li><a href="../html-work/freecodecamp/Recipe%20page/index.html"
+              <li><a href="../html-work/freecodecamp/Lab-Recipe%20page/index.html"
                   target="_blank" rel="noopener noreferrer" aria-label="View project for Build a Recipe Page">View project</a></li>
             </ul>
           </li>

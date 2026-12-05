@@ -4,30 +4,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XYZ Bookstore Page</title>
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Build a Bookstore Page</title>
 </head>
 
-<body>
-  <h1>XYZ Bookstore</h1>
-  <p>Browse our collection of amazing books!</p>
-  <div class="card-container">
-    <div class="card" id="sally-adventure-book">
-      <h2>Sally's SciFi Adventure</h2>
-      <p>This is an epic story of Sally and her dog Rex as they navigate through other worlds.</p>
-      <button class="btn">Buy Now</button>
+<body data-page="bookstore-workshop">
+  <a class="skip-link" href="#project">Skip to project</a>
+  <div id="sidebar-mount"></div>
+
+  <header class="topic-bar">
+    <div class="topic-bar__inner">
+      <div class="topic-bar__title">
+        <h1>Build a Bookstore Page</h1>
+      </div>
+      <nav class="quick-links" aria-label="Project navigation">
+        <a href="../../../tracker/tracking.html#bookstore">Track workshop progress</a>
+        <a href="../index.html#projects-heading">All freeCodeCamp projects</a>
+      </nav>
     </div>
-    <div class="card" id="dave-cooking-book">
-      <h2>Dave's Cooking Adventure</h2>
-      <p>This is the story of Dave as he learns to cook everything from pancakes to pasta, one recipe at a time.</p>
-      <button class="btn">Buy Now</button>
+  </header>
+
+  <main class="content" id="project" tabindex="-1">
+    <section class="bookstore" aria-labelledby="bookstore-title">
+      <h2 id="bookstore-title">XYZ Bookstore</h2>
+      <p>Browse our collection of amazing books!</p>
+      <div class="card-container">
+        <div class="card" id="sally-adventure-book">
+          <h3>Sally's SciFi Adventure</h3>
+          <p>This is an epic story of Sally and her dog Rex as they navigate through other worlds.</p>
+          <button class="btn">Buy Now</button>
+        </div>
+        <div class="card" id="dave-cooking-book">
+          <h3>Dave's Cooking Adventure</h3>
+          <p>This is the story of Dave as he learns to cook everything from pancakes to pasta, one recipe at a time.</p>
+          <button class="btn">Buy Now</button>
+        </div>
+      </div>
+      <p>Review your selections and continue to checkout.</p>
+      <div class="btn-container">
+        <button class="btn" id="view-cart-btn">View Cart</button>
+        <button class="btn" id="checkout-btn">Checkout</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exercise-reference">
+    <div class="exercise-reference__panel">
+      <h2>Original exercise</h2>
+      <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-bookstore-page/step-1"
+        target="_blank" rel="noopener noreferrer">Open Build a Bookstore Page</a>
     </div>
-  </div>
-  <p>Review your selections and continue to checkout.
-  </p>
-  <div class="btn-container">
-    <button class="btn" id="view-cart-btn">View Cart</button>
-    <button class="btn" id="checkout-btn">Checkout</button>
-  </div>
+  </footer>
+
+  <script src="../../../assets/sidebar.js"></script>
   <script src="../../../assets/search.js" defer></script>
 </body>
 

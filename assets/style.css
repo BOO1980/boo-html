@@ -336,48 +336,6 @@ pre code {
   overflow-wrap: anywhere;
 }
 
-.tracker-queue {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.tracker-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid #e4e4ee;
-  border-radius: 12px;
-  background: var(--bg);
-}
-
-.tracker-item h3,
-.tracker-item p {
-  margin: 0;
-}
-
-.tracker-item h3 a {
-  color: #353579;
-}
-
-.tracker-item[data-status="Complete"] .tracker-status {
-  color: #24613a;
-  font-weight: 700;
-}
-
-.tracker-item input[type="number"] {
-  width: 4.5rem;
-  padding: 0.25rem;
-  border: 1px solid #777;
-  border-radius: 6px;
-  font: inherit;
-}
-
 [data-page="tracking"] main summary {
   cursor: pointer;
   font-weight: 700;

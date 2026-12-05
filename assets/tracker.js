@@ -10,33 +10,16 @@
     let completed = 0;
     let inProgress = 0;
     let upNext = 0;
-    let listTotal = 0;
-    let listCompleted = 0;
     for (const activity of activities) {
-      const { row, input, link, startUrl, status, total, completed: steps } = activity;
+      const { total, completed: steps } = activity;
       const complete = steps === total;
-      if (!input) {
-        listTotal++;
-        if (complete) listCompleted++;
-        activity.completeButton.setAttribute('aria-pressed', String(complete));
-      } else {
-        const state = complete ? 'Complete' : steps ? 'In progress' : 'Not started';
-        row.dataset.status = state;
-        status.textContent = total > 1 ? `${state} · ${steps} of ${total} steps` : state;
-        if (input.type === 'number') {
-          input.value = steps;
-          const step = complete ? total : steps + 1;
-          link.href = startUrl.replace(/\/step-1$/, '/step-' + step);
-        } else {
-          input.checked = complete;
-        }
-      }
+      activity.completeButton.setAttribute('aria-pressed', String(complete));
 
       if (complete) completed++;
       else if (steps) inProgress++;
       else upNext++;
     }
-    activityCount.textContent = '(' + listCompleted + ' of ' + listTotal + ' complete)';
+    activityCount.textContent = '(' + completed + ' of ' + activities.length + ' complete)';
     summary.textContent = `${completed} completed · ${inProgress} in progress · ${upNext} up next`;
     storageStatus.textContent = storageAvailable
       ? 'Progress is saved in this browser.'
@@ -69,7 +52,6 @@
     const cancel = document.getElementById('tracker-activity-cancel');
     const submit = form.querySelector('[type="submit"]');
     const status = document.getElementById('tracker-activity-status');
-    const queue = document.querySelector('#fcc-next .tracker-queue');
     const template = document.getElementById('tracker-activity-template');
     const storageKey = 'html-vault:tracker:activity-details';
     const projectDirectory = new URL('../html-work/', window.location.href);
@@ -126,74 +108,42 @@
     }
 
     function showDetails(activity) {
-      const { row, input, link, title, startUrl, total } = activity;
-      activity.button?.setAttribute('aria-label', 'Edit: ' + title);
+      const { row, link, title, startUrl, total } = activity;
+      activity.button.setAttribute('aria-label', 'Edit: ' + title);
       link.href = startUrl;
-      if (input) {
-        link.textContent = title;
-        input.type = total > 1 ? 'number' : 'checkbox';
-        input.min = 0;
-        input.max = total;
-        input.step = 1;
-        input.setAttribute('aria-label', total > 1 ? 'Steps completed for ' + title : 'Mark ' + title + ' complete');
-        const label = input.closest('label');
-        if (total > 1) label.replaceChildren('Steps completed ', input);
-        else label.replaceChildren(input, ' Complete');
-      } else {
-        row.querySelector('h3').textContent = title;
-        row.querySelector('p').textContent = total + (total === 1 ? ' step' : ' steps');
-        link.setAttribute('aria-label', link.textContent.trim() + ' for ' + title);
-        activity.completeButton.setAttribute('aria-label', 'Complete: ' + title);
-      }
+      row.querySelector('h3').textContent = title;
+      row.querySelector('p').textContent = total + (total === 1 ? ' step' : ' steps');
+      link.setAttribute('aria-label', link.textContent.trim() + ' for ' + title);
+      activity.completeButton.setAttribute('aria-label', 'Complete: ' + title);
     }
 
     function registerActivity(row, id, defaults) {
       const { title, href, total } = details.get(id) ?? defaults;
-      const input = row.querySelector('input');
       const key = 'html-vault:tracker:' + id;
       const activity = {
-        id, row, input, key, title, total, startUrl: href, link: row.querySelector('a'),
-        status: row.querySelector('.tracker-status'),
+        id, row, key, title, total, startUrl: href, link: row.querySelector('a'),
         completed: limit(readProgress(key, id.startsWith('history:') ? total : 0), total),
       };
       activities.push(activity);
-      if (!input) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'tracker-activity-edit';
-        button.textContent = 'Complete';
-        row.append(button);
-        activity.completeButton = button;
-        button.addEventListener('click', () => {
-          activity.completed = activity.completed === activity.total ? 0 : activity.total;
-          saveProgress(key, activity.completed);
-          render();
-        });
-        addEditButton(activity);
-      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'tracker-activity-edit';
+      button.textContent = 'Complete';
+      row.append(button);
+      activity.completeButton = button;
+      button.addEventListener('click', () => {
+        activity.completed = activity.completed === activity.total ? 0 : activity.total;
+        saveProgress(key, activity.completed);
+        render();
+      });
+      addEditButton(activity);
       showDetails(activity);
-      if (input) {
-        input.closest('label').hidden = false;
-        input.addEventListener('change', () => {
-          activity.completed = input.type === 'checkbox'
-            ? Number(input.checked)
-            : limit(input.valueAsNumber, activity.total);
-          saveProgress(key, activity.completed);
-          render();
-        });
-      }
       return activity;
     }
 
-    for (const row of queue.querySelectorAll('[data-activity]')) {
-      const link = row.querySelector('a');
-      registerActivity(row, row.dataset.activity, {
-        title: link.textContent.trim(), href: link.href, total: Number(row.dataset.total) || 1,
-      });
-    }
     for (const row of activityList.children) {
       const link = row.querySelector('a');
-      registerActivity(row, 'history:' + link.getAttribute('href'), {
+      registerActivity(row, row.dataset.activity ?? 'history:' + link.getAttribute('href'), {
         title: row.querySelector('h3').textContent.trim(), href: link.href,
         total: parseInt(row.querySelector('p').textContent, 10),
       });
