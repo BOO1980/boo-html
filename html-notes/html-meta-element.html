@@ -16,6 +16,7 @@
 
     <nav class="quick-links" aria-label="On this page">
       <a href="#overview">Overview</a>
+      <a href="#meta-description">Meta Description</a>
       <a href="#keywords">Keywords</a>
       <a href="#codekeywords">Code Keywords</a>
       <a href="#codeexamples">Code Examples</a>
@@ -35,14 +36,10 @@
         <li>It is placed within the head section of the document.</li>
         <li>Common uses include specifying character set, author, description, and viewport settings.</li>
         <li>Remember that meta elements are void elements that require no ending tag.</li>
-        <li>SEO Stands for search enginge Optimization</li>
+        <li>SEO stands for Search Engine Optimization.</li>
         <li>You can set browser behavior by adding meta elements in the head</li>
         <li>Inside the head element, nest a meta element with a charset attribute set to the value of utf-8. This tells
           the browser how to encode characters for the page.</li>
-        <li>
-          One way to improve your site's SEO is to provide a short description for the web page using the meta element
-        </li>
-        <li>Content attributes where you will place your description.</li>
         <li>They are essential for improving the accessibility and searchability of web pages.</li>
         <li>Meta tags can also be used to control caching and refresh behavior.</li>
         <li>The title element determines what browsers show in the title bar or tab for the page</li>
@@ -71,6 +68,20 @@
           By setting the character encoding to UTF-8, it will ensure that the accented "e" character (é) is displayed
           correctly on the page
         </li>
+      </ul>
+    </section>
+    <section id="meta-description">
+      <h2>Meta Description</h2>
+      <p>A meta description is a short summary of a specific web page. Add it to the document’s
+        <code>&lt;head&gt;</code> using <code>name="description"</code> and put the summary in the
+        <code>content</code> attribute.</p>
+      <pre><code>&lt;meta name="description" content="Learn what HTML meta tags do and how to add them to a page."&gt;</code></pre>
+      <ul>
+        <li>Search engines may show the description beneath the page title in a search result. Google may use text
+          from the page instead when it better matches the search.</li>
+        <li>Write a concise, accurate summary for each page. Search results may cut longer descriptions short.</li>
+        <li>A clear description can help people decide whether to click, which can bring more visitors. The description
+          has no direct effect on search ranking.</li>
       </ul>
     </section>
     <section id="keywords">
@@ -109,8 +120,6 @@
       <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
       <p>Example of a meta tag for keywords:</p>
       <pre><code>&lt;meta name="keywords" content="HTML, CSS, JavaScript"&gt;</code></pre>
-      <p>Example of a meta tag for description:</p>
-      <pre><code>&lt;meta name="description" content="This is a sample HTML document."&gt;</code></pre>
       <p>Example of a meta tag for refresh:</p>
       <pre><code>&lt;meta http-equiv="refresh" content="30"&gt;</code></pre>
     </section>
@@ -130,7 +139,7 @@
         <li>Where should the meta element be placed in an HTML document?</li>
         <li>How do you specify the character set for an HTML document using a meta tag?</li>
         <li>What is the role of the viewport meta tag in responsive design?</li>
-        <li>How can meta tags improve SEO for a web page?</li>
+        <li>Where might a meta description appear, and how can it help people decide whether to click?</li>
         <li>What is the difference between the keywords and description meta tags?</li>
         <li>Can meta tags affect the content displayed on a web page?</li>
         <li>What is the purpose of the lang attribute in the html element?</li>
@@ -141,6 +150,12 @@
     <section id="resources">
       <h2>Resources</h2>
       <ul>
+        <li><a target="_blank" rel="noopener noreferrer"
+            href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-understanding-how-html-affects-seo/what-is-the-role-of-the-meta-description">
+            freeCodeCamp – The Role of the Meta Description</a></li>
+        <li><a target="_blank" rel="noopener noreferrer"
+            href="https://developers.google.com/search/docs/appearance/snippet">
+            Google Search Central – Snippets in Search Results</a></li>
         <li><a target="_blank" rel="noopener noreferrer"
             href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-understanding-the-html-boilerplate/what-is-utf-8-character-encoding">
             freeCodeCamp: What Is UTF-8 Character Encoding, and Why Is It Needed? </a></li>
