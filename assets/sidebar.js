@@ -43,6 +43,7 @@
             <a href="${href('html-notes/html-meta-element.html')}" data-page="meta-element">Meta Element</a>
             <a href="${href('html-notes/html-section.html')}" data-page="section">Section Element</a>
             <a href="${href('html-notes/html-images.html')}" data-page="images">Images</a>
+            <a href="${href('html-notes/html-audio-and-video-elements.html')}" data-page="audio-and-video-elements">Audio and Video Elements</a>
             <a href="${href('html-notes/html-anchor.html')}" data-page="anchor">Anchor</a>
             <a href="${href('html-notes/html-lists.html')}" data-page="lists">Lists</a>
             <a href="${href('html-notes/html-emphasis-and-idiomatic-elements.html')}" data-page="emphasis-and-idiomatic-elements">Emphasis and Idiomatic Elements</a>
@@ -59,7 +60,7 @@
         <summary>Exercises</summary>
         <nav class="nav-list" aria-label="Exercises">
           <a href="${href('html-work/freecodecamp/index.html')}" data-page="fcc-index">All freeCodeCamp Exercises</a>
-          <a href="${href('html-work/freecodecamp/CatPhotoApp.html')}" data-page="cat-photo-app">Cat Photo App</a>
+          <a href="${href('html-work/freecodecamp/CatPhotoApp/CatPhotoApp.html')}" data-page="cat-photo-app">Cat Photo App</a>
           <a href="${href('html-work/w3-schools/index.html')}" data-page="w3-index">W3Schools Exercises</a>
         </nav>
       </details>

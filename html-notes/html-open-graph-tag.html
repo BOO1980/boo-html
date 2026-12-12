@@ -30,17 +30,19 @@
         <section id="overview">
             <h2>Overview</h2>
             <ul>
-                 <li>Open Graph tags are used to control how web pages are displayed when shared on social media platforms.</li>
-                 <li>They help define the title, description, and image that appear in the shared link preview.</li>
-                 <li>Example of Open Graph tags:
-                     <pre><code>&lt;meta property="og:title" content="Your Page Title"&gt;</code></pre>
-                     <pre><code>&lt;meta property="og:description" content="A brief description of your page."&gt;</code></pre>
-                     <pre><code>&lt;meta property="og:image" content="https://example.com/image.jpg"&gt;</code></pre>
-                 </li>
-                 <li>These tags should be placed within the head section of your HTML document.</li>
-                 <li>Using Open Graph tags can enhance the visibility and click-through rate of your links on social media.</li>
-                 <li>They are particularly useful for improving the appearance of shared content on platforms like Facebook, Twitter, and LinkedIn.</li>
-              </ul>
+                <li>Open Graph tags tell platforms such as Facebook and LinkedIn how to preview a shared link.</li>
+                <li>Put the tags in the document’s <code>&lt;head&gt;</code>. Use <code>property</code> to name the
+                    Open Graph field and <code>content</code> to set its value.</li>
+                <li><code>og:title</code> sets the preview title, <code>og:type</code> identifies the kind of content
+                    such as a website or article, <code>og:image</code> gives the preview image URL, and
+                    <code>og:url</code> gives the preferred URL of the page being shared.</li>
+                <li>Optional properties include <code>og:description</code> for a short preview summary,
+                    <code>og:locale</code> for the locale, and <code>og:audio</code> or <code>og:video</code> for media.</li>
+                <li>Use an absolute URL for the image and check the platform’s recommended dimensions. A wide
+                    image such as 1200 × 630 pixels is a common starting point for Facebook link previews.</li>
+                <li>A clear preview can encourage more people to click and bring more traffic from social media.
+                    Open Graph tags have no direct effect on search rankings.</li>
+            </ul>
         </section>
 
         <section id="keywords">
@@ -59,6 +61,8 @@
                 <li><code>property</code></li>
                 <li><code>content</code></li>
                 <li><code>og:title</code></li>
+                <li><code>og:type</code></li>
+                <li><code>og:url</code></li>
                 <li><code>og:description</code></li>
                 <li><code>og:image</code></li>
             </ul>
@@ -68,6 +72,8 @@
             <h2>Code Examples</h2>
             <pre><code>&lt;head&gt;
   &lt;meta property="og:title" content="Garden guide"&gt;
+  &lt;meta property="og:type" content="article"&gt;
+  &lt;meta property="og:url" content="https://example.com/garden-guide"&gt;
   &lt;meta property="og:description" content="A guide to planting seeds."&gt;
   &lt;meta property="og:image" content="https://example.com/garden.jpg"&gt;
 &lt;/head&gt;</code></pre>
@@ -78,6 +84,8 @@
             <ul>
                 <li>Which property supplies the preview image?</li>
                 <li>Where do Open Graph meta tags belong?</li>
+                <li>What do <code>og:type</code> and <code>og:url</code> tell the platform?</li>
+                <li>How can a better link preview bring more visitors to a page?</li>
             </ul>
         </section>
 
@@ -86,13 +94,15 @@
             <ul>
                 <li><a href="html-meta-element.html">Meta Element</a></li>
                 <li><a href="html-boilerplate.html">Boilerplate</a></li>
+                <li><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-understanding-how-html-affects-seo/what-is-the-role-of-open-graph-tags"
+                        target="_blank" rel="noopener noreferrer">freeCodeCamp – The Role of Open Graph Tags</a></li>
             </ul>
         </section>
 
         <section id="todo">
             <h2>TODO</h2>
             <ul>
-                <li>Add Open Graph title, description, and image metadata to a practice page.</li>
+                <li>Add Open Graph title, type, image, and URL metadata to a practice page.</li>
                 <li>Inspect the page source and check that <code>og:image</code> uses an absolute URL and that the metadata is in the head.</li>
             </ul>
         </section>

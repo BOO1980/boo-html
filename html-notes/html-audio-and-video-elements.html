@@ -33,10 +33,14 @@
                <li>The <code>&lt;audio&gt;</code> element is used to embed sound content in a web page.</li>
                <li>The <code>&lt;video&gt;</code> element is used to embed video content in a web page.</li>
                <li>Both elements support multiple formats, such as MP3 for audio and MP4 for video.</li>
-               <li>Attributes like <code>controls</code>, <code>autoplay</code>, and <code>loop</code> can be used to control playback.</li>
+               <li><code>controls</code>, <code>loop</code>, and <code>muted</code> are boolean attributes. Their presence
+                   enables them. <code>controls</code> shows the browser’s built-in player, <code>loop</code> repeats
+                   playback, and <code>muted</code> starts playback with sound off.</li>
+               <li><code>autoplay</code> requests automatic playback.</li>
                <li>The <code>src</code> attribute specifies the source file for the audio or video content.</li>
                <li>Fallback content can be provided within the elements for browsers that do not support them.</li>
-               <li>The <code>&lt;source&gt;</code> element can be used to specify multiple sources for better compatibility.</li>
+               <li>Use multiple <code>&lt;source&gt;</code> elements to provide the same media in different formats.
+                   The browser checks them in order and plays the first one it supports.</li>
                <li>JavaScript can be used to control playback, volume, and other properties of audio and video elements.</li>
                <li>CSS can style the appearance of audio and video controls.</li>
                <li>Accessibility features like captions and subtitles can be added using the <code>&lt;track&gt;</code> element.</li>
@@ -66,11 +70,20 @@
                 <li><code>&lt;source&gt;</code></li>
                 <li><code>&lt;track&gt;</code></li>
                 <li><code>controls</code></li>
+                <li><code>loop</code></li>
+                <li><code>muted</code></li>
             </ul>
         </section>
 
         <section id="codeexamples">
             <h2>Code Examples</h2>
+            <h3>Audio with multiple formats</h3>
+            <pre><code>&lt;audio controls loop muted&gt;
+  &lt;source src="garden.ogg" type="audio/ogg"&gt;
+  &lt;source src="garden.mp3" type="audio/mpeg"&gt;
+  Your browser does not support embedded audio.
+&lt;/audio&gt;</code></pre>
+            <h3>Video with captions</h3>
             <pre><code>&lt;video controls width="640"&gt;
   &lt;source src="garden.mp4" type="video/mp4"&gt;
   &lt;track kind="captions" src="garden-en.vtt" srclang="en" label="English"&gt;
@@ -82,6 +95,8 @@
             <h2>Questions</h2>
             <ul>
                 <li>What does controls add to a video?</li>
+                <li>Which attribute starts playback with sound off?</li>
+                <li>How does the browser choose between multiple sources?</li>
                 <li>Which element supplies captions, and what file does it need?</li>
             </ul>
         </section>
@@ -89,6 +104,7 @@
         <section id="resources">
             <h2>Resources</h2>
             <ul>
+                <li><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/lecture-working-with-audio-and-video-elements/what-are-the-roles-of-the-html-audio-and-video-elements">freeCodeCamp – HTML Audio and Video Elements</a></li>
                 <li><a href="html-iframe.html">Iframes</a></li>
                 <li><a href="html-media-optimization.html">Media Optimization</a></li>
             </ul>
