@@ -40,10 +40,16 @@
         <summary>freeCodeCamp <span id="activity-completion-count" role="status"></span></summary>
         <form id="tracker-activity-form" class="tracker-note-form" hidden>
           <label>Activity title <input name="title" required /></label>
-          <label>Activity link <input name="link" required /></label>
+          <label id="tracker-activity-link-label">Activity link <input name="link" required /></label>
           <label>Total steps <input name="total" type="number" min="1" step="1" value="1" required /></label>
           <button type="submit">Add activity</button>
           <button type="button" id="tracker-activity-cancel" hidden>Cancel edit</button>
+          <button type="button" id="tracker-activity-delete" hidden>Delete activity</button>
+          <label><input type="checkbox" name="project" /> Create a project page</label>
+          <label id="tracker-project-code" hidden>Project HTML <textarea name="html" rows="8"
+              aria-describedby="tracker-project-location"></textarea>
+            <small id="tracker-project-location">When prompted, select this repository’s html-work/freecodecamp folder.</small>
+          </label>
         </form>
         <p id="tracker-activity-status" role="status"></p>
 

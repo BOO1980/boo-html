@@ -429,13 +429,18 @@ pre code {
   min-width: 0;
 }
 
-.tracker-note-form input {
+.tracker-note-form input:not([type="checkbox"]),
+.tracker-note-form textarea {
   display: block;
   width: 100%;
   padding: 0.25rem 0.5rem;
   border: 1px solid #777;
   border-radius: 8px;
   font: inherit;
+}
+
+#tracker-project-code {
+  flex-basis: 100%;
 }
 
 .tracker-note-row button,
@@ -471,6 +476,10 @@ pre code {
 
 .exercise-preview--tall {
   height: 70vh;
+}
+
+.exercise-preview[hidden] {
+  display: none;
 }
 
 body:has(> .exercise-reference) {

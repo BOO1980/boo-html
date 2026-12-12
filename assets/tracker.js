@@ -50,8 +50,11 @@
   function setupActivities() {
     const form = document.getElementById('tracker-activity-form');
     const cancel = document.getElementById('tracker-activity-cancel');
+    const deleteButton = document.getElementById('tracker-activity-delete');
     const submit = form.querySelector('[type="submit"]');
     const status = document.getElementById('tracker-activity-status');
+    const projectCode = document.getElementById('tracker-project-code');
+    const linkLabel = document.getElementById('tracker-activity-link-label');
     const template = document.getElementById('tracker-activity-template');
     const storageKey = 'html-vault:tracker:activity-details';
     const projectDirectory = new URL('../html-work/', window.location.href);
@@ -81,11 +84,23 @@
     }
     const details = new Map(saved.map(entry => [entry.id, entry]));
 
+    function showFormMode() {
+      const project = form.elements.project.checked;
+      projectCode.hidden = !project;
+      form.elements.html.required = project;
+      linkLabel.hidden = project;
+      form.elements.link.required = !project;
+      submit.textContent = editing ? 'Save changes' : project ? 'Add project' : 'Add activity';
+    }
+
+    form.elements.project.addEventListener('change', showFormMode);
+
     function resetForm() {
       editing = null;
       form.reset();
-      submit.textContent = 'Add activity';
+      showFormMode();
       cancel.hidden = true;
+      deleteButton.hidden = true;
     }
 
     function addEditButton(activity) {
@@ -96,12 +111,17 @@
       activity.button = button;
       activity.row.append(button);
       button.addEventListener('click', () => {
+        if (submit.disabled) return;
         editing = activity;
         form.elements.title.value = activity.title;
-        form.elements.link.value = activity.startUrl;
         form.elements.total.value = activity.total;
-        submit.textContent = 'Save changes';
+        const html = details.get(activity.id)?.html;
+        form.elements.project.checked = typeof html === 'string';
+        form.elements.link.value = typeof html === 'string' ? '' : activity.startUrl;
+        form.elements.html.value = html ?? '';
+        showFormMode();
         cancel.hidden = false;
+        deleteButton.hidden = !activity.id.startsWith('custom:');
         status.textContent = '';
         form.elements.title.focus();
       });
@@ -150,6 +170,7 @@
     }
     function addActivity(id) {
       const row = template.content.firstElementChild.cloneNode(true);
+      if (typeof details.get(id)?.html === 'string') row.querySelector('a').textContent = 'View project';
       activityList.append(row);
       return registerActivity(row, id);
     }
@@ -162,28 +183,130 @@
       resetForm();
       button.focus();
     });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const title = form.elements.title.value.trim();
-      const link = form.elements.link.value.trim();
-      const href = link && activityUrl(link);
-      const total = form.elements.total.valueAsNumber;
-      if (!title || !href || !Number.isSafeInteger(total) || total < 1) {
-        status.textContent = 'Enter a title, a valid activity link, and at least one step.';
+    deleteButton.addEventListener('click', () => {
+      if (submit.disabled || !editing?.id.startsWith('custom:')) return;
+      const activity = editing;
+      const remaining = [...details.values()].filter(entry => entry.id !== activity.id);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(remaining));
+      } catch {
+        status.textContent = 'Could not delete the activity. Browser storage is unavailable.';
         return;
       }
+      details.delete(activity.id);
+      activities.splice(activities.indexOf(activity), 1);
+      activity.row.remove();
+      resetForm();
+      render();
+      status.textContent = 'Deleted ' + activity.title + ' from the tracker.';
+      form.elements.title.focus();
+    });
+    async function saveProject(folder, title, html, previous) {
+      if (!window.showDirectoryPicker) {
+        throw new Error('Open the tracker through Live Server in desktop Chrome or Edge to save project files.');
+      }
+      const parent = await window.showDirectoryPicker({ mode: 'readwrite', id: 'boo-html-projects' });
+      if (parent.name !== 'freecodecamp') {
+        throw new Error('Select the html-work/freecodecamp folder in this repository.');
+      }
+      await parent.getFileHandle('index.html');
+
+      const response = await fetch('../html-work/freecodecamp/tracker-project.html');
+      if (!response.ok) throw new Error('Could not load the project layout.');
+      const layout = new DOMParser().parseFromString(await response.text(), 'text/html');
+      layout.title = title;
+      layout.getElementById('project-title').textContent = title;
+      layout.getElementById('project-status').remove();
+      layout.querySelector('script[src$="/tracker-project.js"]').remove();
+      for (const element of layout.querySelectorAll('[href^="../../"], [src^="../../"]')) {
+        const attribute = element.hasAttribute('href') ? 'href' : 'src';
+        element.setAttribute(attribute, '../' + element.getAttribute(attribute));
+      }
+      layout.querySelector('a[href="index.html#projects-heading"]').href = '../index.html#projects-heading';
+      const preview = layout.querySelector('iframe');
+      preview.removeAttribute('sandbox');
+      preview.removeAttribute('hidden');
+      preview.setAttribute('src', 'project.html');
+      preview.title = title + ' preview';
+
+      let directory;
+      try {
+        directory = await parent.getDirectoryHandle(folder);
+      } catch (error) {
+        if (error.name !== 'NotFoundError' || previous !== undefined) throw error;
+      }
+      if (directory) {
+        if (previous === undefined) throw new Error('That project folder already exists. Choose a different title.');
+        const file = await (await directory.getFileHandle('project.html')).getFile();
+        if (await file.text() !== previous) {
+          throw new Error('project.html has changed on disk. Edit it directly to keep those changes.');
+        }
+      }
+      directory ??= await parent.getDirectoryHandle(folder, { create: true });
+      for (const [name, contents] of [['project.html', html], ['index.html', '<!DOCTYPE html>\n' + layout.documentElement.outerHTML]]) {
+        const file = await directory.getFileHandle(name, { create: true });
+        const writable = await file.createWritable();
+        await writable.write(contents);
+        await writable.close();
+      }
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const title = form.elements.title.value.trim();
+      const link = form.elements.link.value.trim();
+      const project = form.elements.project.checked;
+      const html = form.elements.html.value;
       const id = editing?.id ?? 'custom:' + crypto.randomUUID();
-      details.set(id, { id, title, href, total });
+      const existingFolder = details.get(id)?.folder;
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const folder = existingFolder ?? (slug ? 'project-' + slug : '');
+      const href = project && folder
+        ? new URL('../html-work/freecodecamp/' + encodeURIComponent(folder) + '/index.html', window.location.href).href
+        : link && activityUrl(link);
+      const total = form.elements.total.valueAsNumber;
+      if (!title || !href || (project && (!folder || !html.trim())) || !Number.isSafeInteger(total) || total < 1) {
+        status.textContent = project ? 'Enter a title with a letter or number, project HTML, and at least one step.'
+          : 'Enter a title, a valid activity link, and at least one step.';
+        return;
+      }
+      const entry = { id, title, href, total };
+      if (project) {
+        submit.disabled = true;
+        cancel.disabled = true;
+        try {
+          await saveProject(folder, title, html, existingFolder ? details.get(id).html : undefined);
+        } catch (error) {
+          status.textContent = error.name === 'AbortError' ? 'Folder selection cancelled.' : error.message;
+          return;
+        } finally {
+          submit.disabled = false;
+          cancel.disabled = false;
+        }
+        Object.assign(entry, { folder, html });
+      }
+      const updated = new Map(details).set(id, entry);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...updated.values()]));
+      } catch {
+        status.textContent = project ? 'Project files were saved, but the tracker entry could not be saved.'
+          : 'Could not save. Browser storage may be full or unavailable.';
+        return;
+      }
+      details.set(id, entry);
       if (editing) {
         const wasComplete = editing.completed === editing.total;
         Object.assign(editing, { title, startUrl: href, total });
         editing.completed = wasComplete ? total : limit(editing.completed, total);
         saveProgress(editing.key, editing.completed);
+        if (project || editing.link.textContent === 'View project' && editing.id.startsWith('custom:')) {
+          editing.link.textContent = project ? 'View project' : 'Open activity';
+        }
         showDetails(editing);
       }
       const activity = editing ?? addActivity(id);
-      saveProgress(storageKey, JSON.stringify([...details.values()]));
-      status.textContent = editing ? 'Activity updated.' : 'Activity added.';
+      status.textContent = editing ? 'Changes saved.' : project ? 'Project added.' : 'Activity added.';
       if (editing) activity.button.focus();
       resetForm();
       render();
